@@ -1,0 +1,163 @@
+<div class="rewards-wrapper position-relative">
+    <!-- Particle Background -->
+    <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+        class="particles-background"></ngx-particles>
+
+    <div class="rewards-container position-relative z-1">
+        <!-- Header -->
+        <header class="rewards-header">
+            <div class="header-left">
+                <button class="back-btn" (click)="goBack()">
+                    <i class="bi bi-house-door"></i>
+                </button>
+                <h1 class="page-title">Récompenses</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-sm btn-outline-warning opacity-50" (click)="awardDebugXP()" title="Tester XP (+100)">
+                    <i class="bi bi-bug"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="rewards-main">
+            <section class="welcome-header mb-4">
+                <p class="welcome-subtitle text-muted">Accomplissez des missions et montrez votre talent !</p>
+            </section>
+
+            <!-- Rewards Main Content -->
+            <section class="rewards-content">
+                <div class="row g-4 mb-5">
+                    <!-- Progression globale -->
+                    <div class="col-md-12">
+                        <div class="reward-progress-card">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="level-circle">{{ userStats.level }}</div>
+                                    <div>
+                                        <h4 class="mb-0 fw-bold title-dark">{{ userStats.badge }}</h4>
+                                        <p class="text-muted mb-0">Niveau actuel</p>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <h5 class="mb-0 fw-bold text-primary">{{ userStats.xp }} / {{ userStats.xpNextLevel }} XP</h5>
+                                    <p class="text-muted mb-0 small">Prochain palier dans {{ userStats.xpNextLevel - userStats.xp }} XP</p>
+                                </div>
+                            </div>
+                            <div class="progress custom-progress">
+                                <div class="progress-bar progress-bar-animated bg-primary" role="progressbar"
+                                    [style.width.%]="userStats.progress" [aria-valuenow]="userStats.progress" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges Grid -->
+                <h4 class="section-title mb-4"><i class="bi bi-award text-warning me-2"></i> Missions & Badges</h4>
+                <div class="row g-4">
+                    <!-- Unlocked badge -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card unlocked">
+                            <div class="badge-icon-wrapper badge-gold-bg">
+                                <i class="bi bi-person-check-fill"></i>
+                            </div>
+                            <h6 class="badge-title">Premier Pas</h6>
+                            <p class="badge-desc">Créer un compte OneSmartClick</p>
+                            <div class="badge-status success"><i class="bi bi-check-circle-fill me-1"></i> Débloqué
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plume Aiguisée -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card" [ngClass]="userStats.postsCount >= 1 ? 'unlocked' : 'locked'">
+                            <div class="badge-icon-wrapper" [ngClass]="userStats.postsCount >= 1 ? 'badge-gold-bg' : 'badge-gray-bg'">
+                                <i class="bi bi-pencil-fill"></i>
+                            </div>
+                            <h6 class="badge-title">Plume Aiguisée</h6>
+                            <p class="badge-desc">Créer votre premier post</p>
+                            <div class="badge-status" [ngClass]="userStats.postsCount >= 1 ? 'success' : 'muted'">
+                                <i class="bi" [ngClass]="userStats.postsCount >= 1 ? 'bi-check-circle-fill me-1' : 'bi-lock-fill me-1'"></i> 
+                                {{ userStats.postsCount >= 1 ? 'Débloqué' : 'Verrouillé (0/1)' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- On Fire -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card" [ngClass]="userStats.postsCount >= 10 ? 'unlocked' : 'locked'">
+                            <div class="badge-icon-wrapper" [ngClass]="userStats.postsCount >= 10 ? 'badge-gold-bg' : 'badge-gray-bg'">
+                                <i class="bi bi-fire"></i>
+                            </div>
+                            <h6 class="badge-title">On Fire</h6>
+                            <p class="badge-desc">Générer 10 posts</p>
+                            <div class="badge-status" [ngClass]="userStats.postsCount >= 10 ? 'success' : 'muted'">
+                                <i class="bi" [ngClass]="userStats.postsCount >= 10 ? 'bi-check-circle-fill me-1' : 'bi-lock-fill me-1'"></i> 
+                                {{ userStats.postsCount >= 10 ? 'Débloqué' : 'Verrouillé (' + (userStats.postsCount || 0) + '/10)' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card locked">
+                            <div class="badge-icon-wrapper badge-gray-bg">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h6 class="badge-title">Influenceur</h6>
+                            <p class="badge-desc">Atteindre 1000 abonnés cumulés</p>
+                            <div class="badge-status muted"><i class="bi bi-lock-fill me-1"></i> Verrouillé (0/1000)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card locked">
+                            <div class="badge-icon-wrapper badge-gray-bg">
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <h6 class="badge-title">Super Star</h6>
+                            <p class="badge-desc">Atteindre 10 000 engagements</p>
+                            <div class="badge-status muted"><i class="bi bi-lock-fill me-1"></i> Verrouillé (0/10000)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card locked">
+                            <div class="badge-icon-wrapper badge-gray-bg">
+                                <i class="bi bi-images"></i>
+                            </div>
+                            <h6 class="badge-title">Visionnaire</h6>
+                            <p class="badge-desc">Générer 5 images IA</p>
+                            <div class="badge-status muted"><i class="bi bi-lock-fill me-1"></i> Verrouillé (0/5)</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card" [ngClass]="userStats.postsCount >= 5 ? 'unlocked' : 'locked'">
+                            <div class="badge-icon-wrapper" [ngClass]="userStats.postsCount >= 5 ? 'badge-gold-bg' : 'badge-gray-bg'">
+                                <i class="bi bi-calendar-check"></i>
+                            </div>
+                            <h6 class="badge-title">Planificateur</h6>
+                            <p class="badge-desc">Planifier 5 posts en avance</p>
+                            <div class="badge-status" [ngClass]="userStats.postsCount >= 5 ? 'success' : 'muted'">
+                                <i class="bi" [ngClass]="userStats.postsCount >= 5 ? 'bi-check-circle-fill me-1' : 'bi-lock-fill me-1'"></i> 
+                                {{ userStats.postsCount >= 5 ? 'Débloqué' : 'Verrouillé (' + (userStats.postsCount || 0) + '/5)' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="badge-card locked">
+                            <div class="badge-icon-wrapper badge-gray-bg">
+                                <i class="bi bi-trophy-fill"></i>
+                            </div>
+                            <h6 class="badge-title">Maître Suprême</h6>
+                            <p class="badge-desc">Atteindre le niveau 10</p>
+                            <div class="badge-status muted"><i class="bi bi-lock-fill me-1"></i> Verrouillé</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>

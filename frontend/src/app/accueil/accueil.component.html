@@ -1,0 +1,121 @@
+<div class="container-fluid py-5 position-relative" style="background-color: #ffffff; min-height: calc(100vh - 80px);">
+  <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+    (particlesLoaded)="particlesLoaded($event)" class="particles-background"></ngx-particles>
+
+  <!-- Bouton de retour au dashboard -->
+  <div class="row mb-4 position-relative z-1" *ngIf="isUserConnected()">
+    <div class="col-12">
+      <button class="btn-back-dashboard" (click)="goBackToDashboard()">
+        <i class="bi bi-house-door me-2"></i>
+        Retour au tableau de bord
+      </button>
+    </div>
+  </div>
+
+  <div class="row justify-content-center position-relative z-1">
+    <div class="col-lg-10">
+      <!-- Hero Section -->
+      <section class="hero-section text-center mb-5">
+        <h1 class="display-3 fw-bold mb-4">
+          Bienvenue sur <span class="text-primary">OneSmartClick</span>
+        </h1>
+        <p class="lead mb-4">
+          La plateforme tout-en-un pour gérer efficacement tous vos réseaux sociaux.
+          Créez du contenu avec l'IA, automatisez vos publications et analysez vos performances.
+        </p>
+        <div class="d-flex gap-3 justify-content-center">
+          <button class="btn btn-primary btn-lg px-4" (click)="navigateToLogin()">
+            Se connecter
+          </button>
+        </div>
+      </section>
+
+      <!-- Features Preview -->
+      <section class="features-preview mb-5">
+        <h2 class="text-center mb-4">Pourquoi choisir OneSmartClick ?</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                  <i class="bi bi-robot display-4 text-primary"></i>
+                </div>
+                <h5>IA Intégrée</h5>
+                <p class="text-muted">Générez automatiquement du contenu de qualité avec notre intelligence artificielle
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                  <i class="bi bi-gear display-4 text-primary"></i>
+                </div>
+                <h5>Automatisation</h5>
+                <p class="text-muted">Programmez vos publications et gérez plusieurs plateformes simultanément</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                  <i class="bi bi-graph-up display-4 text-primary"></i>
+                </div>
+                <h5>Analytics</h5>
+                <p class="text-muted">Suivez vos performances avec des analyses détaillées et des rapports personnalisés
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Platforms -->
+      <section class="social-platforms mb-5">
+        <h2 class="text-center mb-4">Plateformes supportées</h2>
+        <div class="row justify-content-center">
+          <div class="col-auto">
+            <div class="platform-card text-center p-3 m-2">
+              <i class="bi bi-facebook display-5 text-primary"></i>
+              <p class="mb-0 mt-2">Facebook</p>
+            </div>
+          </div>
+          <div class="col-auto">
+            <div class="platform-card text-center p-3 m-2">
+              <i class="bi bi-instagram display-5 text-danger"></i>
+              <p class="mb-0 mt-2">Instagram</p>
+            </div>
+          </div>
+          <div class="col-auto">
+            <div class="platform-card text-center p-3 m-2">
+              <i class="bi bi-twitter display-5 text-info"></i>
+              <p class="mb-0 mt-2">Twitter</p>
+            </div>
+          </div>
+          <div class="col-auto">
+            <div class="platform-card text-center p-3 m-2">
+              <i class="bi bi-youtube display-5 text-danger"></i>
+              <p class="mb-0 mt-2">YouTube</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section text-center">
+        <div class="bg-light rounded p-5 w-100"
+          style="background-color: transparent !important; color: white !important;">
+          <h2 class="mb-3 text-white">Prêt à transformer votre présence en ligne ?</h2>
+          <p class="lead mb-4 text-white">Rejoignez des milliers d'utilisateurs qui optimisent déjà leurs réseaux
+            sociaux avec
+            OneSmartClick</p>
+          <button class="btn btn-light btn-lg px-5 text-primary fw-bold" (click)="navigateToLogin()">
+            Se connecter
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,430 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-palette display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Création visuelle</h1>
+          <p class="feature-subtitle mb-4">
+            Créez des visuels époustouflants avec notre IA et des outils de design professionnels
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">1000+</div>
+              <div class="stat-label">Templates</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">AI</div>
+              <div class="stat-label">Powered</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">1 clic</div>
+              <div class="stat-label">Création</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Design professionnel sans effort</h2>
+          <p class="section-description">
+            Notre plateforme de création visuelle combine l'intelligence artificielle avec des outils 
+            de design professionnels pour vous permettre de créer des visuels magnifiques en quelques secondes.
+          </p>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Outils de création visuelle</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-image text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Templates IA</h4>
+                <p>Générez des designs uniques adaptés à votre marque et votre audience</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-brush text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Éditeur avancé</h4>
+                <p>Outils professionnels pour retoucher et personnaliser vos visuels</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-layers text-info"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Brand Kit</h4>
+                <p>Appliquez automatiquement votre identité visuelle à tous les designs</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-magic text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Smart Resize</h4>
+                <p>Adaptez automatiquement vos visuels pour chaque plateforme</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Template Categories -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Catégories de templates</h3>
+          <div class="template-categories">
+            <div class="template-category">
+              <div class="category-icon">
+                <i class="bi bi-instagram"></i>
+              </div>
+              <h5>Instagram Stories</h5>
+              <p>Templates verticaux 9:16 pour stories engageantes</p>
+              <div class="template-count">250+ templates</div>
+            </div>
+            
+            <div class="template-category">
+              <div class="category-icon">
+                <i class="bi bi-facebook"></i>
+              </div>
+              <h5>Facebook Posts</h5>
+              <p>Designs carrés et paysages pour Facebook</p>
+              <div class="template-count">180+ templates</div>
+            </div>
+            
+            <div class="template-category">
+              <div class="category-icon">
+                <i class="bi bi-youtube"></i>
+              </div>
+              <h5>YouTube Thumbnails</h5>
+              <p>Miniatures attractives pour vos vidéos</p>
+              <div class="template-count">120+ templates</div>
+            </div>
+            
+            <div class="template-category">
+              <div class="category-icon">
+                <i class="bi bi-twitter"></i>
+              </div>
+              <h5>Twitter Headers</h5>
+              <p>Bannières et visuels pour Twitter/X</p>
+              <div class="template-count">90+ templates</div>
+            </div>
+            
+            <div class="template-category">
+              <div class="category-icon">
+                <i class="bi bi-card-text"></i>
+              </div>
+              <h5>Infographies</h5>
+              <p>Visualisez vos données de manière élégante</p>
+              <div class="template-count">150+ templates</div>
+            </div>
+            
+            <div class="template-category">
+              <div class="category-icon">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+              <h5>Événements</h5>
+              <p>Invitations et promotions d'événements</p>
+              <div class="template-count">80+ templates</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI Design Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités IA avancées</h3>
+          <div class="ai-features">
+            <div class="ai-feature">
+              <div class="ai-icon">
+                <i class="bi bi-cpu"></i>
+              </div>
+              <div class="ai-content">
+                <h5>Génération d'images</h5>
+                <p>Créez des images uniques à partir de descriptions textuelles</p>
+                <div class="ai-examples">
+                  <span class="example-tag">Paysages</span>
+                  <span class="example-tag">Portraits</span>
+                  <span class="example-tag">Produits</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="ai-feature">
+              <div class="ai-icon">
+                <i class="bi bi-palette2"></i>
+              </div>
+              <div class="ai-content">
+                <h5>Harmonisation des couleurs</h5>
+                <p>L'IA analyse votre marque pour créer des palettes cohérentes</p>
+                <div class="ai-examples">
+                  <span class="example-tag">Brand colors</span>
+                  <span class="example-tag">Trends</span>
+                  <span class="example-tag">Psychology</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="ai-feature">
+              <div class="ai-icon">
+                <i class="bi bi-fonts"></i>
+              </div>
+              <div class="ai-content">
+                <h5>Suggestion de typographie</h5>
+                <p>Recommandations de polices adaptées à votre marque</p>
+                <div class="ai-examples">
+                  <span class="example-tag">Pairing</span>
+                  <span class="example-tag">Hierarchy</span>
+                  <span class="example-tag">Readability</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="ai-feature">
+              <div class="ai-icon">
+                <i class="bi bi-grid-3x3"></i>
+              </div>
+              <div class="ai-content">
+                <h5>Composition automatique</h5>
+                <p>Agencement intelligent des éléments pour un impact maximal</p>
+                <div class="ai-examples">
+                  <span class="example-tag">Balance</span>
+                  <span class="example-tag">Flow</span>
+                  <span class="example-tag">Focus</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Editor Preview -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Interface d'édition</h3>
+          <div class="editor-preview">
+            <div class="editor-toolbar">
+              <div class="tool-group">
+                <button class="tool-btn"><i class="bi bi-type"></i></button>
+                <button class="tool-btn"><i class="bi bi-image"></i></button>
+                <button class="tool-btn"><i class="bi bi-shapes"></i></button>
+                <button class="tool-btn"><i class="bi bi-layers"></i></button>
+              </div>
+              <div class="tool-group">
+                <button class="tool-btn"><i class="bi bi-palette"></i></button>
+                <button class="tool-btn"><i class="bi bi-fonts"></i></button>
+                <button class="tool-btn"><i class="bi bi-crop"></i></button>
+                <button class="tool-btn"><i class="bi bi-funnel"></i></button>
+              </div>
+              <div class="tool-group">
+                <button class="tool-btn"><i class="bi bi-magic"></i></button>
+                <button class="tool-btn"><i class="bi bi-arrow-repeat"></i></button>
+                <button class="tool-btn"><i class="bi bi-download"></i></button>
+              </div>
+            </div>
+            
+            <div class="editor-canvas">
+              <div class="canvas-area">
+                <div class="sample-design">
+                  <div class="design-element text-element">
+                    <h4>Votre Titre Ici</h4>
+                  </div>
+                  <div class="design-element image-element">
+                    <div class="placeholder-image">
+                      <i class="bi bi-image"></i>
+                    </div>
+                  </div>
+                  <div class="design-element text-element">
+                    <p>Texte descriptif avec appel à l'action</p>
+                  </div>
+                  <div class="design-element button-element">
+                    <button>Bouton CTA</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="editor-sidebar">
+                <div class="sidebar-section">
+                  <h6>Propriétés</h6>
+                  <div class="property-controls">
+                    <div class="control-item">
+                      <label>Opacité</label>
+                      <input type="range" class="form-range">
+                    </div>
+                    <div class="control-item">
+                      <label>Rotation</label>
+                      <input type="range" class="form-range">
+                    </div>
+                    <div class="control-item">
+                      <label>Échelle</label>
+                      <input type="range" class="form-range">
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="sidebar-section">
+                  <h6>Couleurs</h6>
+                  <div class="color-palette">
+                    <div class="color-swatch" style="background: #FF6B6B"></div>
+                    <div class="color-swatch" style="background: #4ECDC4"></div>
+                    <div class="color-swatch" style="background: #45B7D1"></div>
+                    <div class="color-swatch" style="background: #96CEB4"></div>
+                    <div class="color-swatch" style="background: #FFEAA7"></div>
+                    <div class="color-swatch" style="background: #DDA0DD"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Brand Kit -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Brand Kit intelligent</h3>
+          <div class="brand-kit">
+            <div class="brand-section">
+              <h5><i class="bi bi-palette"></i> Palette de couleurs</h5>
+              <div class="brand-colors">
+                <div class="color-item">
+                  <div class="color-box" style="background: #001f3f"></div>
+                  <span>Primary</span>
+                </div>
+                <div class="color-item">
+                  <div class="color-box" style="background: #0052cc"></div>
+                  <span>Secondary</span>
+                </div>
+                <div class="color-item">
+                  <div class="color-box" style="background: #66a3ff"></div>
+                  <span>Accent</span>
+                </div>
+                <div class="color-item">
+                  <div class="color-box" style="background: #ffffff"></div>
+                  <span>White</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="brand-section">
+              <h5><i class="bi bi-fonts"></i> Typographie</h5>
+              <div class="brand-fonts">
+                <div class="font-item">
+                  <span class="font-preview" style="font-family: Arial">Arial</span>
+                  <span>Titres</span>
+                </div>
+                <div class="font-item">
+                  <span class="font-preview" style="font-family: Georgia">Georgia</span>
+                  <span>Body</span>
+                </div>
+                <div class="font-item">
+                  <span class="font-preview" style="font-family: 'Courier New'">Mono</span>
+                  <span>Code</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="brand-section">
+              <h5><i class="bi bi-image"></i> Logo & Assets</h5>
+              <div class="brand-assets">
+                <div class="asset-item">
+                  <div class="asset-preview">
+                    <i class="bi bi-building"></i>
+                  </div>
+                  <span>Logo principal</span>
+                </div>
+                <div class="asset-item">
+                  <div class="asset-preview">
+                    <i class="bi bi-star"></i>
+                  </div>
+                  <span>Icône</span>
+                </div>
+                <div class="asset-item">
+                  <div class="asset-preview">
+                    <i class="bi bi-pattern"></i>
+                  </div>
+                  <span>Pattern</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages de la création visuelle IA</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-speedometer2 text-primary"></i>
+              <div>
+                <h5>10x plus rapide</h5>
+                <p>Créez des visuels professionnels en quelques secondes</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-graph-up text-success"></i>
+              <div>
+                <h5>+300% d'engagement</h5>
+                <p>Visuels optimisés pour maximiser les interactions</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-currency-dollar text-info"></i>
+              <div>
+                <h5>-80% des coûts</h5>
+                <p>Remplacement des designers et agences coûteuses</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient-warning rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à créer des visuels époustouflants ?</h3>
+            <p class="mb-4">Transformez vos idées en designs magnifiques en quelques clics</p>
+            <button class="btn btn-dark btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-palette me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

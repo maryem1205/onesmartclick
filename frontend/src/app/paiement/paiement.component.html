@@ -1,0 +1,263 @@
+<div class="paiement-page-container">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Plans Selection -->
+    <div class="col-lg-6 paiement-plans-section">
+      <div class="paiement-plans-content">
+        <button class="btn-back-home" (click)="goHome()" aria-label="Retour à l'accueil">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="plans-header mb-4">
+          <h2 class="app-name mb-3">OneSmartClick</h2>
+          <h1 class="welcome-title mb-3">Choisissez votre plan</h1>
+          <p class="plans-description">
+            Sélectionnez l'abonnement qui correspond le mieux à vos besoins
+          </p>
+        </div>
+
+        <!-- Plans Cards -->
+        <div class="plans-grid">
+          <div class="plan-card" 
+               *ngFor="let plan of plans" 
+               [class.selected]="selectedPlan?.id === plan.id"
+               [class.popular]="plan.popular"
+               (click)="selectPlan(plan)">
+            <div class="plan-header">
+              <h3 class="plan-name">{{ plan.name }}</h3>
+              <div class="plan-price">
+                <span class="price-amount">€{{ plan.price }}</span>
+                <span class="price-period">/{{ plan.period }}</span>
+              </div>
+            </div>
+            
+            <div class="plan-features">
+              <ul class="features-list">
+                <li *ngFor="let feature of plan.features">
+                  <i class="bi bi-check-circle"></i>
+                  {{ feature }}
+                </li>
+              </ul>
+            </div>
+            
+            <div class="plan-footer">
+              <button class="btn-select-plan" 
+                      [class.btn-primary]="selectedPlan?.id === plan.id"
+                      [class.btn-outline-primary]="selectedPlan?.id !== plan.id">
+                {{ selectedPlan?.id === plan.id ? 'Sélectionné' : 'Choisir ce plan' }}
+              </button>
+            </div>
+            
+            <div class="popular-badge" *ngIf="plan.popular">
+              <i class="bi bi-star-fill"></i> Plus populaire
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Info -->
+        <div class="security-info mt-4">
+          <div class="security-item">
+            <i class="bi bi-shield-check"></i>
+            <span>Paiement sécurisé</span>
+          </div>
+          <div class="security-item">
+            <i class="bi bi-x-circle"></i>
+            <span>Annulation à tout moment</span>
+          </div>
+          <div class="security-item">
+            <i class="bi bi-arrow-repeat"></i>
+            <span>Remboursement 30 jours</span>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'paiementParticles'" 
+          [options]="particlesOptions">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Payment Form -->
+    <div class="col-lg-6 paiement-form-section">
+      <div class="paiement-form-container">
+        <div class="payment-header mb-4">
+          <h2 class="payment-title">Finaliser votre abonnement</h2>
+          <div class="selected-plan-summary" *ngIf="selectedPlan">
+            <div class="plan-summary-card">
+              <div class="plan-info">
+                <h4>{{ selectedPlan.name }}</h4>
+                <p class="plan-price-summary">€{{ selectedPlan.price }}/{{ selectedPlan.period }}</p>
+              </div>
+              <div class="plan-icon">
+                <i class="bi bi-check-circle-fill text-{{ selectedPlan.color }}"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="alert alert-success mb-4" *ngIf="successMessage" role="alert">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            {{ successMessage }}
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="alert alert-danger mb-4" *ngIf="errorMessage" role="alert">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ errorMessage }}
+          </div>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #paymentFormRef="ngForm" class="payment-form" *ngIf="!successMessage">
+          <!-- Email -->
+          <div class="form-field mb-4">
+            <label for="email" class="form-label">Adresse email *</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input
+                type="email"
+                class="form-input"
+                id="email"
+                name="email"
+                placeholder="votre@email.com"
+                [(ngModel)]="paymentForm.email"
+                required
+                [disabled]="isLoading"
+              />
+            </div>
+          </div>
+
+          <!-- Card Information -->
+          <div class="card-info-section mb-4">
+            <h5 class="section-title">Informations de carte</h5>
+            
+            <!-- Card Number -->
+            <div class="form-field mb-3">
+              <label for="cardNumber" class="form-label">Numéro de carte *</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-credit-card"></i>
+                </span>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="cardNumber"
+                  name="cardNumber"
+                  placeholder="1234 5678 9012 3456"
+                  maxlength="19"
+                  (input)="formatCardNumber($event)"
+                  [(ngModel)]="paymentForm.cardNumber"
+                  required
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <!-- Card Name and Expiry -->
+            <div class="row">
+              <div class="col-md-8">
+                <div class="form-field mb-3">
+                  <label for="cardName" class="form-label">Nom sur la carte *</label>
+                  <input
+                    type="text"
+                    class="form-input"
+                    id="cardName"
+                    name="cardName"
+                    placeholder="JEAN DUPONT"
+                    [(ngModel)]="paymentForm.cardName"
+                    required
+                    [disabled]="isLoading"
+                  />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-field mb-3">
+                  <label for="expiryDate" class="form-label">Expiration *</label>
+                  <input
+                    type="text"
+                    class="form-input"
+                    id="expiryDate"
+                    name="expiryDate"
+                    placeholder="MM/AA"
+                    maxlength="5"
+                    (input)="formatExpiryDate($event)"
+                    [(ngModel)]="paymentForm.expiryDate"
+                    required
+                    [disabled]="isLoading"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- CVV -->
+            <div class="form-field mb-3">
+              <label for="cvv" class="form-label">CVV *</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="cvv"
+                  name="cvv"
+                  placeholder="123"
+                  maxlength="4"
+                  [(ngModel)]="paymentForm.cvv"
+                  required
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Terms -->
+          <div class="form-field mb-4">
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="termsAccepted"
+                name="termsAccepted"
+                [(ngModel)]="paymentForm.termsAccepted"
+                required
+                [disabled]="isLoading"
+              />
+              <label class="form-check-label" for="termsAccepted">
+                J'accepte les <a href="#" class="terms-link">conditions d'utilisation</a> 
+                et la <a href="#" class="terms-link">politique de confidentialité</a> *
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-payment-primary" [disabled]="isLoading">
+            <span *ngIf="!isLoading">
+              <i class="bi bi-lock-fill me-2"></i>
+              Payer €{{ selectedPlan?.price || '0.00' }} en toute sécurité
+            </span>
+            <span *ngIf="isLoading">
+              <i class="bi bi-hourglass-split me-2"></i>
+              Traitement du paiement...
+            </span>
+          </button>
+
+          <!-- Payment Methods -->
+          <div class="payment-methods mt-3">
+            <p class="payment-methods-text">Méthodes de paiement acceptées :</p>
+            <div class="payment-icons">
+              <i class="bi bi-credit-card-2-back"></i>
+              <i class="bi bi-credit-card"></i>
+              <i class="bi bi-paypal"></i>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

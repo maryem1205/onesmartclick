@@ -1,0 +1,205 @@
+<div class="faq-page">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold text-dark mb-3">{{ 'faqPageTitle' | translate }}</h1>
+      <p class="lead text-muted">
+        {{ 'faqPageDesc' | translate }}
+      </p>
+    </div>
+
+    <!-- Search -->
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto">
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" class="form-control border-start-0" [placeholder]="'searchAnswer' | translate">
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Categories -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button class="btn btn-outline-primary active">{{ 'allCat' | translate }}</button>
+          <button class="btn btn-outline-primary">{{ 'generalCat' | translate }}</button>
+          <button class="btn btn-outline-primary">{{ 'accountCat' | translate }}</button>
+
+          <button class="btn btn-outline-primary">{{ 'supportCat' | translate }}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <!-- General Questions -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqGeneralQ1' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse show">
+              <p class="text-muted mb-0">
+                {{ 'faqGeneralA1' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqGeneralQ2' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqGeneralA2' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqGeneralQ3' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqGeneralA3' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Questions -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqAccountQ1' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqAccountA1' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqAccountQ2' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqAccountA2' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Questions -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqFeatureQ1' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqFeatureA1' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqFeatureQ2' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqFeatureA2' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Questions -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqSupportQ1' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqSupportA1' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title fw-bold mb-2">{{ 'faqSupportQ2' | translate }}</h5>
+              <button class="btn btn-sm btn-link p-0">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+            <div class="collapse">
+              <p class="text-muted mb-0">
+                {{ 'faqSupportA2' | translate }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Still Need Help -->
+    <div class="row mt-5">
+      <div class="col-lg-8 mx-auto">
+        <div class="card border-0 shadow-sm text-center p-4">
+          <h4 class="fw-bold mb-3">{{ 'stillNeedHelp' | translate }}</h4>
+          <p class="text-muted mb-4">
+            {{ 'supportGotYou' | translate }}
+          </p>
+          <div class="d-flex justify-content-center gap-3">
+            <button class="btn btn-primary">{{ 'contactSupportBtn' | translate }}</button>
+            <button class="btn btn-outline-primary">{{ 'viewDocumentationBtn' | translate }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

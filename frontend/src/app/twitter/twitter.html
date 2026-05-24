@@ -1,0 +1,52 @@
+<div class="social-page-container">
+  <div class="social-page-wrapper">
+    <button class="btn-back-home-social" (click)="goHome()" aria-label="Retour à l'accueil">
+      <i class="bi bi-house-door"></i>
+    </button>
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card shadow-lg border-0">
+            <div class="card-body text-center p-5">
+          <div class="mb-4">
+            <div class="rounded-circle bg-info d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+              <i class="bi bi-twitter text-white" style="font-size: 4rem;"></i>
+            </div>
+          </div>
+          <h1 class="display-4 fw-bold mb-3">Twitter</h1>
+          <p class="lead text-muted mb-4">
+            Gérez vos tweets depuis cette plateforme. 
+            Planifiez vos publications, suivez les tendances et engagez-vous avec votre communauté.
+          </p>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="p-3 bg-light rounded">
+                <i class="bi bi-chat-dots text-info fs-3 d-block mb-2"></i>
+                <small class="text-muted">Tweets</small>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 bg-light rounded">
+                <i class="bi bi-trending-up text-info fs-3 d-block mb-2"></i>
+                <small class="text-muted">Tendances</small>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-3 bg-light rounded">
+                <i class="bi bi-reply text-info fs-3 d-block mb-2"></i>
+                <small class="text-muted">Interactions</small>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-info btn-lg px-5 text-white" (click)="connectTwitter()" [disabled]="isConnecting">
+            <span *ngIf="isConnecting" class="spinner-border spinner-border-sm me-2" role="status"></span>
+            <i *ngIf="!isConnecting" class="bi bi-link-45deg me-2"></i>
+            {{ isConnecting ? 'Connexion en cours...' : 'Connecter Twitter' }}
+          </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

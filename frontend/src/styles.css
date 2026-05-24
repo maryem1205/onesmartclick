@@ -1,0 +1,198 @@
+/* Dark Mode Global Variables */
+body.dark-mode {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .dashboard-wrapper,
+body.dark-mode .dashboard-main,
+body.dark-mode .create-wrapper,
+body.dark-mode .planning-wrapper,
+body.dark-mode .rewards-wrapper,
+body.dark-mode .statistics-wrapper,
+body.dark-mode .onboarding-container,
+body.dark-mode .settings-main-container {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .create-card,
+body.dark-mode .account-card,
+body.dark-mode .suggestion-item,
+body.dark-mode .creation-section,
+body.dark-mode .result-section,
+body.dark-mode .modal-content,
+body.dark-mode .post-card,
+body.dark-mode .calendar-section,
+body.dark-mode .posts-section,
+body.dark-mode .stat-section,
+body.dark-mode .badge-card,
+body.dark-mode .reward-card,
+body.dark-mode .step-content,
+body.dark-mode .domain-card,
+body.dark-mode .age-option,
+body.dark-mode .setting-card,
+body.dark-mode .objective-card {
+    background-color: #1e1e1e !important;
+    border-color: #2d2d2d !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .welcome-title,
+body.dark-mode .app-name,
+body.dark-mode .stat-value,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .text-muted,
+body.dark-mode .stat-label {
+    color: #a0a0b0 !important;
+}
+
+body.dark-mode .header-icon-btn,
+body.dark-mode .tab-btn {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .header-icon-btn:hover {
+    color: #ffffff !important;
+}
+
+body.dark-mode .tab-btn.active {
+    background-color: rgba(102, 126, 234, 0.2) !important;
+    color: #667eea !important;
+    border-color: #667eea !important;
+}
+
+body.dark-mode .create-card.active,
+body.dark-mode .domain-card.active,
+body.dark-mode .objective-card.active {
+    background-color: rgba(102, 126, 234, 0.1) !important;
+    border-color: #667eea !important;
+}
+
+body.dark-mode .form-input,
+body.dark-mode .form-textarea {
+    background-color: #121212 !important;
+    border-color: #2d2d2d !important;
+    color: #fff !important;
+}
+
+body.dark-mode .form-label {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .platform-option {
+    border-color: #2d2d2d !important;
+}
+
+body.dark-mode .day-cell.current-month {
+    background-color: #1e1e1e !important;
+}
+
+body.dark-mode .day-cell:not(.current-month) {
+    background-color: #121212 !important;
+    color: #666 !important;
+}
+
+body.dark-mode .calendar-grid,
+body.dark-mode .weekdays,
+body.dark-mode .day-cell {
+    border-color: #2d2d2d !important;
+}
+
+body.dark-mode .weekdays {
+    background-color: #121212 !important;
+}
+
+body.dark-mode .post-card.posted {
+    background-color: #121212 !important;
+}
+
+body.dark-mode .modal-content {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Fix dark mode for inner containers of Settings, Statistics and Rewards */
+body.dark-mode .preferences-container,
+body.dark-mode .preferences-content,
+body.dark-mode .profile-container,
+body.dark-mode .profile-content,
+body.dark-mode .notifications-container,
+body.dark-mode .notifications-content,
+body.dark-mode .privacy-container,
+body.dark-mode .privacy-content,
+body.dark-mode .statistics-container,
+body.dark-mode .statistics-main,
+body.dark-mode .rewards-container,
+body.dark-mode .rewards-main {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .preferences-content,
+body.dark-mode .profile-content,
+body.dark-mode .notifications-content,
+body.dark-mode .privacy-content,
+body.dark-mode .privacy-item,
+body.dark-mode .notification-item,
+body.dark-mode .preferences-item,
+body.dark-mode .timeline-section,
+body.dark-mode .chart-box,
+body.dark-mode .platform-stat-card,
+body.dark-mode .breakdown-section,
+body.dark-mode .insights-section,
+body.dark-mode .insight-card,
+body.dark-mode .reward-progress-card,
+body.dark-mode .badge-card {
+    background: #1e1e1e !important;
+    border-color: #2d2d2d !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .badge-card.unlocked {
+    border-color: #ffd700 !important;
+    background: linear-gradient(180deg, #2d2b1a 0%, #1e1e1e 100%) !important;
+}
+
+body.dark-mode .title-dark {
+    color: #ffffff !important;
+}
+
+/* GLOBAL CATCH-ALL DARK MODE ENFORCEMENT */
+body.dark-mode select,
+body.dark-mode input,
+body.dark-mode textarea {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border: 1px solid #2d2d2d !important;
+}
+
+body.dark-mode .form-select,
+body.dark-mode .form-control {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .theme-option {
+    background-color: #1e1e1e !important;
+    border-color: #2d2d2d !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .theme-option:hover {
+    background-color: #121212 !important;
+    border-color: #667eea !important;
+}
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+body.dark-mode p, body.dark-mode span, body.dark-mode label, body.dark-mode i {
+    color: inherit;
+}

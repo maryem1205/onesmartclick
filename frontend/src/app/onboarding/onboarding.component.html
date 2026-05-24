@@ -1,0 +1,109 @@
+<div class="onboarding-container position-relative">
+  <!-- Particle Background -->
+  <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+    class="particles-background"></ngx-particles>
+
+  <div class="position-relative z-1" style="width: 100%; display: flex; flex-direction: column; flex: 1; z-index: 10;">
+    <!-- Header avec Logo et Bouton Retour -->
+    <header class="onboarding-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <h2 class="app-name">OneSmartClick</h2>
+        </div>
+        <div class="back-section">
+          <button (click)="goBack()" class="back-button">
+            <i class="bi bi-house-door me-2"></i>
+            {{ 'backToLoginBtn' | translate }}
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container mb-5">
+      <div class="progress">
+        <div class="progress-bar" [style.width.%]="getProgress()"></div>
+      </div>
+      <div class="progress-text">{{ 'stepText' | translate }} {{ currentStep }}/{{ totalSteps }}</div>
+    </div>
+
+    <div class="onboarding-content">
+      <!-- Étape 1: Domaine d'activité -->
+      <div *ngIf="currentStep === 1" class="step-content">
+        <div class="step-header">
+          <h2 class="step-title">{{ 'domainActivityTitle' | translate }}</h2>
+          <p class="step-description">{{ 'domainActivityDesc' | translate }}</p>
+        </div>
+
+        <div class="domains-grid">
+          <div *ngFor="let domain of domains" class="domain-card"
+            [class.active]="onboardingForm.get('domain')?.value === domain.id" (click)="selectDomain(domain.id)">
+            <div class="domain-icon" [style.background-color]="domain.color">
+              <i class="bi" [class]="domain.icon"></i>
+            </div>
+            <span class="domain-name">{{ 'domain_' + domain.id | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 2: Âge cible -->
+      <div *ngIf="currentStep === 2" class="step-content">
+        <div class="step-header">
+          <h2 class="step-title">{{ 'targetAgeTitle' | translate }}</h2>
+          <p class="step-description">{{ 'targetAgeDesc' | translate }}</p>
+        </div>
+
+        <div class="age-ranges">
+          <div *ngFor="let ageRange of ageRanges" class="age-option"
+            [class.active]="onboardingForm.get('targetAge')?.value === ageRange.id" (click)="selectAge(ageRange.id)">
+            <input type="radio" [name]="'age'" [value]="ageRange.id"
+              [checked]="onboardingForm.get('targetAge')?.value === ageRange.id" (change)="selectAge(ageRange.id)">
+            <label class="age-label">{{ ageRange.label }}</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 3: Objectifs -->
+      <div *ngIf="currentStep === 3" class="step-content">
+        <div class="step-header">
+          <h2 class="step-title">{{ 'objectivesTitle' | translate }}</h2>
+          <p class="step-description">{{ 'objectivesDesc' | translate }}</p>
+        </div>
+
+        <div class="objectives-grid">
+          <div *ngFor="let objective of objectives" class="objective-card"
+            [class.active]="(onboardingForm.get('objectives')?.value || []).includes(objective.id)"
+            (click)="toggleObjective(objective.id)">
+            <div class="objective-checkbox">
+              <i class="bi"
+                [class]="(onboardingForm.get('objectives')?.value || []).includes(objective.id) ? 'bi-check-square-fill' : 'bi-square'"></i>
+            </div>
+            <div class="objective-content">
+              <i class="bi objective-icon" [class]="objective.icon"></i>
+              <span class="objective-label">{{ 'obj_' + objective.id | translate }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation-buttons">
+      <button *ngIf="currentStep > 1" class="btn btn-secondary" (click)="previousStep()">
+        <i class="bi bi-arrow-left me-2"></i>
+        {{ 'previousBtn' | translate }}
+      </button>
+
+      <button *ngIf="currentStep < 3" class="btn btn-primary" (click)="nextStep()" [disabled]="!isStepValid()">
+        {{ 'nextBtn' | translate }}
+        <i class="bi bi-arrow-right ms-2"></i>
+      </button>
+
+      <button *ngIf="currentStep === 3" class="btn btn-success btn-lg" (click)="completeOnboarding()"
+        [disabled]="!isStepValid()">
+        <i class="bi bi-check-circle me-2"></i>
+        {{ 'finishBtn' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

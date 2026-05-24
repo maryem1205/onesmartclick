@@ -1,0 +1,280 @@
+<div class="dashboard-wrapper position-relative">
+  <!-- Particle Background -->
+  <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+    (particlesLoaded)="particlesLoaded($event)" class="particles-background"></ngx-particles>
+
+  <div class="dashboard-container position-relative z-1">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <div class="brand-logo me-2">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#001f3f;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#0052cc;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#66a3ff;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#logoGradient)" />
+            <circle cx="24" cy="12" r="3" fill="white" opacity="0.95" />
+            <circle cx="36" cy="24" r="3" fill="white" opacity="0.95" />
+            <circle cx="24" cy="36" r="3" fill="white" opacity="0.95" />
+            <circle cx="12" cy="24" r="3" fill="white" opacity="0.95" />
+            <path d="M24 15 L24 12 M33 24 L36 24 M24 33 L24 36 M15 24 L12 24" stroke="white" stroke-width="2"
+              stroke-linecap="round" opacity="0.7" />
+            <circle cx="24" cy="24" r="6" fill="white" opacity="0.2" />
+            <path d="M18 18 L24 24 L18 30" stroke="white" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" fill="none" />
+            <circle cx="24" cy="24" r="2" fill="white" />
+          </svg>
+        </div>
+        <h2 class="app-name">OneSmartClick</h2>
+      </div>
+
+      <div class="header-actions">
+        <!-- Level Badge -->
+        <div class="level-badge me-3">
+          <i class="bi bi-lightning-fill text-primary me-2"></i>
+          <div>
+            <div class="level-text text-muted small">{{ 'levelText' | translate }} {{ userStats.level }}</div>
+            <div class="xp-text fw-bold">{{ userStats.xp }} XP</div>
+          </div>
+        </div>
+
+        <div class="dropdown-wrapper">
+          <button class="header-icon-btn position-relative" (click)="toggleNotifications()">
+            <i class="bi bi-bell"></i>
+            <span *ngIf="dueNotifications.length > 0" class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+              <span class="visually-hidden">New alerts</span>
+            </span>
+          </button>
+
+          <div class="dropdown-menu-custom" *ngIf="showNotifications">
+            <div class="dropdown-header">
+              <h6>{{ 'notifications' | translate }} <span *ngIf="dueNotifications.length > 0" class="badge bg-danger ms-2">{{dueNotifications.length}}</span></h6>
+            </div>
+            <div class="dropdown-body">
+              <div class="notification-item" *ngIf="dueNotifications.length === 0">
+                <div class="text-muted small text-center p-3">{{ 'noNewNotifications' | translate }}</div>
+              </div>
+              <div class="notification-item d-flex flex-column align-items-start p-3 border-bottom" *ngFor="let notif of dueNotifications">
+                <div class="fw-bold mb-1">{{ notif.topic }}</div>
+                <div class="text-muted small mb-2">{{ notif.message }}</div>
+                <button class="btn btn-sm btn-primary w-100 mt-2" (click)="publishFromNotification(notif.id)">Publier maintenant</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown-wrapper ms-2">
+          <button class="header-icon-btn" (click)="goToProfileOptions()" [title]="'myProfile' | translate"><i class="bi bi-person-circle"></i></button>
+        </div>
+
+        <div class="dropdown-wrapper ms-2">
+          <button class="header-icon-btn" (click)="toggleSettings()"><i class="bi bi-gear"></i></button>
+
+          <div class="dropdown-menu-custom settings-menu" *ngIf="showSettings">
+            <div class="dropdown-header">
+              <h6>{{ 'settings' | translate }}</h6>
+            </div>
+            <div class="dropdown-body">
+              <div class="setting-item" (click)="toggleDarkMode()">
+                <i class="bi" [ngClass]="isDarkMode ? 'bi-sun' : 'bi-moon'"></i>
+                <span>{{ isDarkMode ? ('lightMode' | translate) : ('darkMode' | translate) }}</span>
+              </div>
+              <div class="setting-item" (click)="goToProfileOptions()">
+                <i class="bi bi-person"></i>
+                <span>{{ 'myProfile' | translate }}</span>
+              </div>
+              <div class="setting-item text-primary" *ngIf="isAdmin()" (click)="goToAdmin()">
+                <i class="bi bi-shield-lock"></i>
+                <span>Administration</span>
+              </div>
+              <div class="dropdown-divider my-1"></div>
+              <div class="setting-item text-danger" (click)="logout()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>{{ 'logout' | translate }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="dashboard-main px-4 py-4">
+      <!-- Welcome Section -->
+      <section class="welcome-header mb-4">
+        <h1 class="welcome-title">{{ 'welcome' | translate }}, {{ getUsername() }} !</h1>
+        <p class="welcome-subtitle text-muted">{{ 'whatsHappeningToday' | translate }}</p>
+      </section>
+
+      <!-- Stats Row -->
+      <section class="stats-row mb-4">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-info">
+                <p class="stat-label">{{ 'postsThisWeek' | translate }}</p>
+                <h2 class="stat-value">{{ summaryData.totalPosts }}</h2>
+              </div>
+              <div class="stat-icon"><i class="bi bi-graph-up-arrow text-success"></i></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-info">
+                <p class="stat-label">{{ 'engagement' | translate }}</p>
+                <h2 class="stat-value">{{ summaryData.publishedCount > 0 ? '12.5%' : '0%' }}</h2>
+              </div>
+              <div class="stat-icon"><i class="bi bi-bar-chart-fill text-primary"></i></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-info">
+                <p class="stat-label">{{ 'subscribersDesc' | translate }}</p>
+                <h2 class="stat-value">{{ summaryData.impressions | number }}</h2>
+              </div>
+              <div class="stat-icon"><i class="bi bi-trophy text-warning"></i></div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card xp-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <p class="stat-label">{{ 'yourXpProgress' | translate }}</p>
+                  <h2 class="stat-value">{{ userStats.progress | number:'1.0-0' }}%</h2>
+                </div>
+                <div class="stat-icon"><i class="bi bi-lightning-charge text-primary"></i></div>
+              </div>
+              <div class="progress mt-2" style="height: 6px;">
+                <div class="progress-bar bg-primary" role="progressbar" [style.width.%]="userStats.progress" [aria-valuenow]="userStats.progress"
+                  aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Tabs -->
+      <section class="action-tabs mb-4">
+        <button class="tab-btn active" (click)="goToCreateDirectly()"><i class="bi bi-stars"></i> {{ 'createTab' | translate }}</button>
+        <button class="tab-btn" (click)="goToPlanning()"><i class="bi bi-calendar3"></i> {{ 'calendarTab' | translate }}</button>
+        <button class="tab-btn" (click)="goToStatistics()"><i class="bi bi-bar-chart"></i> {{ 'statisticsTab' | translate }}</button>
+        <button class="tab-btn" (click)="goToRewards()"><i class="bi bi-gift"></i> {{ 'rewardsTab' | translate }}</button>
+      </section>
+
+      <!-- Create Cards -->
+      <section class="create-cards mb-5">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="create-card" (click)="goToFeature('text')">
+              <div class="create-icon">
+                <i class="bi bi-pencil-square"></i>
+              </div>
+              <div class="create-info">
+                <h6>{{ 'quickPost' | translate }}</h6>
+                <p class="text-muted small mb-0">{{ 'createSimplePost' | translate }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="create-card active" (click)="goToFeature('ai')">
+              <div class="create-icon">
+                <i class="bi bi-stars"></i>
+              </div>
+              <div class="create-info">
+                <h6>{{ 'aiGenerator' | translate }}</h6>
+                <p class="text-muted small mb-0">{{ 'letAiCreateContent' | translate }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="create-card" (click)="goToFeature('image')">
+              <div class="create-icon">
+                <i class="bi bi-image"></i>
+              </div>
+              <div class="create-info">
+                <h6>{{ 'generateImage' | translate }}</h6>
+                <p class="text-muted small mb-0">{{ 'imageGeneratorDesc' | translate }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="suggestions-section mb-5">
+        <h4 class="section-title"><i class="bi bi-stars text-primary me-2"></i> {{ 'dailySuggestions' | translate }}</h4>
+        <div class="suggestion-list">
+          <div *ngFor="let suggestion of dailySuggestions" class="suggestion-item">
+            <div class="d-flex align-items-center w-100">
+              <div class="suggestion-icon-box me-3">
+                <i class="bi" [ngClass]="suggestion.icon"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">{{ suggestion.title }}</h6>
+                <p class="text-muted small mb-0">{{ suggestion.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connected Accounts -->
+      <section class="accounts-section">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="mb-0">{{ 'connectedAccounts' | translate }}</h4>
+          <button class="btn btn-sm btn-outline-secondary rounded-pill px-3">{{ 'manageAll' | translate }}</button>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="account-card">
+              <i class="bi bi-facebook fs-3 mb-2" style="color: #1877F2;"></i>
+              <h6 class="mb-3">Facebook</h6>
+              <button class="btn btn-sm w-100 rounded-pill" 
+                      [ngClass]="isPlatformConnected('facebook') ? 'btn-success' : 'btn-outline-primary'"
+                      (click)="connectPlatform('facebook')">
+                {{ isPlatformConnected('facebook') ? 'Connecté' : ('connectBtn' | translate) }}
+              </button>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="account-card">
+              <i class="bi bi-instagram fs-3 mb-2" style="color: #E4405F;"></i>
+              <h6 class="mb-3">Instagram</h6>
+              <button class="btn btn-sm w-100 rounded-pill" 
+                      [ngClass]="isPlatformConnected('instagram') ? 'btn-success' : 'btn-outline-primary'"
+                      (click)="connectPlatform('instagram')">
+                {{ isPlatformConnected('instagram') ? 'Connecté' : ('connectBtn' | translate) }}
+              </button>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="account-card">
+              <i class="bi bi-twitter-x fs-3 mb-2" style="color: #000000;"></i>
+              <h6 class="mb-3">Twitter</h6>
+              <button class="btn btn-sm w-100 rounded-pill" 
+                      [ngClass]="isPlatformConnected('twitter') ? 'btn-success' : 'btn-outline-primary'"
+                      (click)="connectPlatform('twitter')">
+                {{ isPlatformConnected('twitter') ? 'Connecté' : ('connectBtn' | translate) }}
+              </button>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="account-card">
+              <i class="bi bi-youtube fs-3 mb-2" style="color: #FF0000;"></i>
+              <h6 class="mb-3">YouTube</h6>
+              <button class="btn btn-sm w-100 rounded-pill" 
+                      [ngClass]="isPlatformConnected('youtube') ? 'btn-success' : 'btn-outline-primary'"
+                      (click)="connectPlatform('youtube')">
+                {{ isPlatformConnected('youtube') ? 'Connecté' : ('connectBtn' | translate) }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

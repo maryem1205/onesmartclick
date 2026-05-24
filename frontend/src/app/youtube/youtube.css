@@ -1,0 +1,76 @@
+.social-page-container {
+  min-height: 100vh;
+  position: relative;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  padding-top: 2rem;
+}
+
+.social-page-wrapper {
+  position: relative;
+  min-height: 100vh;
+}
+
+.btn-back-home-social {
+  position: absolute;
+  top: 3.5rem;
+  left: 87rem;
+  z-index: 10;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+
+  color: #4b5563;
+  font-size: 1.2rem;
+  text-decoration: none;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+
+.btn-back-home-social:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: #6366f1;
+  color: #6366f1;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+}
+
+.btn-back-home-social:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .btn-back-home-social {
+    top: 1rem;
+    left: 1rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+  }
+  
+  .social-page-container {
+    padding-top: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-back-home-social {
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}

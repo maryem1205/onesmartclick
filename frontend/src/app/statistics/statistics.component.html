@@ -1,0 +1,309 @@
+<div class="statistics-wrapper position-relative">
+  <!-- Particle Background -->
+  <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+    (particlesLoaded)="particlesLoaded($event)" class="particles-background"></ngx-particles>
+
+  <div class="statistics-container position-relative z-1">
+    <!-- Header -->
+    <header class="statistics-header">
+      <div class="header-left">
+        <button class="back-btn" (click)="goBack()">
+          <i class="bi bi-house-door"></i>
+        </button>
+        <h1 class="page-title">Statistiques</h1>
+      </div>
+
+      <div class="header-actions">
+        <div class="period-selector me-3">
+          <select class="form-select period-select" [(ngModel)]="selectedPeriod"
+            (change)="changePeriod(selectedPeriod)">
+            <option *ngFor="let period of periods" [value]="period.value">
+              {{ period.label }}
+            </option>
+          </select>
+        </div>
+        <button class="btn export-btn" (click)="exportData()">
+          <i class="bi bi-download me-2"></i> Exporter
+        </button>
+      </div>
+    </header>
+
+    <main class="statistics-main">
+      <!-- 4 Top Cards -->
+      <section class="top-cards-section mb-4">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-info">
+                <p class="stat-label">Publications</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <h2 class="stat-value">{{ summaryData.publishedCount }}</h2>
+                  <i class="bi bi-file-earmark-post stat-icon text-primary"></i>
+                </div>
+              </div>
+              <div class="stat-change positive mt-3">
+                <span>{{ summaryData.totalPosts }} posts créés au total</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-info">
+                <p class="stat-label">Impressions</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <h2 class="stat-value">{{ formatNumber(summaryData.impressions) }}</h2>
+                  <i class="bi bi-eye stat-icon text-success"></i>
+                </div>
+              </div>
+              <div class="stat-change positive mt-3">
+                <span>{{ summaryData.impressionsTrend }} depuis la dernière période</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-info">
+                <p class="stat-label">Engagement</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <h2 class="stat-value">{{ formatNumber(summaryData.engagement) }}</h2>
+                  <i class="bi bi-heart stat-icon text-danger"></i>
+                </div>
+              </div>
+              <div class="stat-change positive mt-3">
+                <span>{{ summaryData.engagementTrend }} depuis la dernière période</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-info">
+                <p class="stat-label">Clics</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <h2 class="stat-value">{{ formatNumber(summaryData.clicks) }}</h2>
+                  <i class="bi bi-cursor stat-icon text-info"></i>
+                </div>
+              </div>
+              <div class="stat-change positive mt-3">
+                <span>{{ summaryData.clicksTrend }} depuis la dernière période</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <section class="section-tabs mb-4">
+        <div class="tabs-container">
+          <button class="nav-tab" [class.active]="activeTab === 'overview'"
+            (click)="activeTab = 'overview'">Aperçu</button>
+          <button class="nav-tab" [class.active]="activeTab === 'platforms'"
+            (click)="activeTab = 'platforms'">Plateformes</button>
+          <button class="nav-tab" [class.active]="activeTab === 'topposts'" (click)="activeTab = 'topposts'">Meilleurs
+            posts</button>
+        </div>
+      </section>
+
+      <!-- Overview Tab -->
+      <ng-container *ngIf="activeTab === 'overview'">
+        <!-- Timeline Chart Placeholder -->
+        <section class="timeline-section mb-4">
+          <h4 class="section-title mb-3">Évolution des performances (Abonnés)</h4>
+          <div class="chart-box"
+            style="height: 300px; padding: 1.5rem; display: flex; align-items: flex-end; justify-content: space-around; gap: 10px;">
+            <!-- Graphique en barres CSS -->
+            <div *ngFor="let data of timeSeriesData; let i = index" class="d-flex flex-column align-items-center"
+              style="flex: 1; height: 100%; justify-content: flex-end;">
+              <div class="fw-bold small text-muted mb-2 d-none d-md-block">{{ formatNumber(data.followers) }}</div>
+              <div class="stat-bar" [style.height]="(data.followers / getMaxFollowers() * 100) + '%'"
+                style="width: 100%; max-width: 50px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 6px 6px 0 0; transition: height 1s ease-out; min-height: 5px;"
+                [title]="'Abonnés: ' + data.followers">
+              </div>
+              <div class="mt-2 text-muted small fw-bold">{{ getChartLabels()[i].split(' ')[0] }}</div>
+              <div class="text-muted" style="font-size: 0.7rem;">{{ getChartLabels()[i].split(' ')[1] }}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two column breakdown -->
+        <div class="row g-4">
+          <div class="col-md-6">
+            <section class="breakdown-section h-100">
+              <h4 class="section-title mb-4">Répartition de l'engagement</h4>
+
+              <div class="progress-item mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                  <span>J'aime</span>
+                  <span class="fw-bold">890</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-info" role="progressbar" style="width: 48%;"></div>
+                </div>
+              </div>
+
+              <div class="progress-item mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                  <span>Commentaires</span>
+                  <span class="fw-bold">320</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-info" role="progressbar" style="width: 17%;"></div>
+                </div>
+              </div>
+
+              <div class="progress-item mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                  <span>Partages</span>
+                  <span class="fw-bold">280</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-info" role="progressbar" style="width: 15%;"></div>
+                </div>
+              </div>
+
+              <div class="progress-item">
+                <div class="d-flex justify-content-between mb-1">
+                  <span>Sauvegardes</span>
+                  <span class="fw-bold">360</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-info" role="progressbar" style="width: 20%;"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-md-6">
+            <section class="insights-section h-100">
+              <h4 class="section-title mb-4">Aperçu de l'audience</h4>
+
+              <div class="insight-card mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="insight-icon me-3">
+                    <i class="bi bi-people text-info"></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="mb-0">Nouveaux abonnés</h6>
+                    <small class="text-muted">Cette période</small>
+                  </div>
+                  <div class="insight-value fw-bold fs-5 text-success">
+                    +234
+                  </div>
+                </div>
+              </div>
+
+              <div class="insight-card">
+                <div class="d-flex align-items-center">
+                  <div class="insight-icon me-3">
+                    <i class="bi bi-activity text-success"></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="mb-0">Pic d'activité</h6>
+                    <small class="text-muted">Heure de la journée</small>
+                  </div>
+                  <div class="insight-value fw-bold fs-5">
+                    14h - 16h
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Platforms Tab -->
+      <ng-container *ngIf="activeTab === 'platforms'">
+        <section class="platforms-section">
+          <h4 class="section-title mb-4">Performances par plateforme</h4>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3" *ngFor="let platform of platforms">
+              <div class="stat-card platform-stat-card border-top-0 border-start-0 border-end-0"
+                [style.borderBottomColor]="platform.color"
+                style="border-bottom-width: 4px; border-bottom-style: solid;">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="insight-icon me-3 text-white" [style.backgroundColor]="platform.color">
+                    <i class="bi" [class]="platform.icon"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-0 fw-bold">{{ platform.platform }}</h5>
+                  </div>
+                </div>
+                <div class="platform-stats-grid">
+                  <div class="mb-2">
+                    <small class="text-muted d-block">Abonnés</small>
+                    <span class="fw-bold fs-5">{{ formatNumber(platform.followers) }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <small class="text-muted d-block">Engagement</small>
+                    <span class="fw-bold fs-5">{{ platform.engagement }}%</span>
+                  </div>
+                  <div class="mb-2">
+                    <small class="text-muted d-block">Posts</small>
+                    <span class="fw-bold fs-5">{{ platform.posts }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <small class="text-muted d-block">Portée</small>
+                    <span class="fw-bold fs-5">{{ formatNumber(platform.reach) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+
+      <!-- Top Posts Tab -->
+      <ng-container *ngIf="activeTab === 'topposts'">
+        <section class="top-posts-section">
+          <h4 class="section-title mb-4">Meilleurs posts</h4>
+          <div class="row g-4">
+            <div class="col-md-12" *ngFor="let post of topPosts; let i = index">
+              <div class="post-card p-4 rounded-3 bg-white border shadow-sm">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="insight-icon me-3 text-white" [style.backgroundColor]="getPlatformColor(post.platform)">
+                      <i class="bi" [class]="getPlatformIcon(post.platform)"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-0 fw-bold">{{ post.platform }}</h6>
+                      <small class="text-muted">{{ post.date | date:'dd MMM yyyy' }}</small>
+                    </div>
+                  </div>
+                  <div class="badge bg-light text-dark border">
+                    Top #{{ i + 1 }}
+                  </div>
+                </div>
+                <p class="post-content mb-3 fs-5">
+                  {{ post.content }}
+                </p>
+                <div class="d-flex gap-4">
+                  <div class="d-flex align-items-center cursor-pointer" (click)="toggleLike(post.id)"
+                    [class.text-danger]="post.userLiked">
+                    <i class="bi me-2" [class.bi-heart-fill]="post.userLiked" [class.bi-heart]="!post.userLiked"></i>
+                    <span class="fw-bold">{{ formatNumber(post.likes) }}</span>
+                  </div>
+                  <div class="d-flex align-items-center text-muted cursor-pointer" (click)="addComment(post.id)">
+                    <i class="bi bi-chat me-2"></i>
+                    <span class="fw-bold">{{ formatNumber(post.comments) }}</span>
+                  </div>
+                  <div class="d-flex align-items-center cursor-pointer" (click)="toggleShare(post.id)"
+                    [class.text-primary]="post.userShared">
+                    <i class="bi bi-share me-2"></i>
+                    <span class="fw-bold">{{ formatNumber(post.shares) }}</span>
+                  </div>
+                  <div class="d-flex align-items-center text-muted ms-auto">
+                    <i class="bi bi-eye me-2"></i>
+                    <span class="fw-bold">{{ formatNumber(post.reach) }} portée</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+
+    </main>
+  </div>
+</div>

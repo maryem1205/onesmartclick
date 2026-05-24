@@ -1,0 +1,231 @@
+<div class="documentation-page">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold text-dark mb-3">{{ 'docTitle' | translate }}</h1>
+      <p class="lead text-muted">
+        {{ 'docDesc' | translate }}
+      </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto">
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" class="form-control border-start-0" [placeholder]="'searchDocs' | translate">
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Start -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h3 class="card-title fw-bold mb-4">
+              <i class="bi bi-lightning-charge text-primary me-2"></i>
+              {{ 'quickStart' | translate }}
+            </h3>
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <div class="d-flex align-items-start">
+                  <div class="badge bg-primary rounded-circle p-2 me-3">
+                    <span class="fw-bold">1</span>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold">{{ 'docStep1Title' | translate }}</h5>
+                    <p class="text-muted mb-0">{{ 'docStep1Desc' | translate }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="d-flex align-items-start">
+                  <div class="badge bg-primary rounded-circle p-2 me-3">
+                    <span class="fw-bold">2</span>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold">{{ 'docStep2Title' | translate }}</h5>
+                    <p class="text-muted mb-0">{{ 'docStep2Desc' | translate }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="d-flex align-items-start">
+                  <div class="badge bg-primary rounded-circle p-2 me-3">
+                    <span class="fw-bold">3</span>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold">{{ 'docStep3Title' | translate }}</h5>
+                    <p class="text-muted mb-0">{{ 'docStep3Desc' | translate }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documentation Categories -->
+    <div class="row">
+      <div class="col-lg-8">
+        <h3 class="mb-4">{{ 'guidesByCategory' | translate }}</h3>
+
+        <!-- Getting Started -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h4 class="card-title fw-bold mb-3">
+              <i class="bi bi-play-circle text-success me-2"></i>
+              {{ 'gettingStarted' | translate }}
+            </h4>
+            <div class="row">
+              <div class="col-md-6">
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Installation et configuration
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Interface utilisateur
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Premiers pas
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Paramètres du compte
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Sécurité et confidentialité
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Facturation et abonnements
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- API -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h4 class="card-title fw-bold mb-3">
+              <i class="bi bi-code-slash text-info me-2"></i>
+              {{ 'apiIntegrations' | translate }}
+            </h4>
+            <div class="row">
+              <div class="col-md-6">
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Documentation API
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Clés d'API
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Webhooks
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      SDK et bibliothèques
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Intégrations tierces
+                    </a>
+                  </li>
+                  <li class="mb-2">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-file-text me-2 text-muted"></i>
+                      Limites de taux
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <!-- Quick Links -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold mb-3">{{ 'docQuickLinks' | translate }}</h5>
+            <div class="list-group list-group-flush">
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                <i class="bi bi-book me-2"></i>{{ 'completeGuide' | translate }}
+              </a>
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                <i class="bi bi-question-circle me-2"></i>{{ 'faqLink' | translate }}
+              </a>
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                <i class="bi bi-video me-2"></i>{{ 'videoTutorials' | translate }}
+              </a>
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                <i class="bi bi-gear me-2"></i>{{ 'advancedSettings' | translate }}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold mb-3">{{ 'needHelp' | translate }}</h5>
+            <p class="text-muted mb-3">
+              {{ 'supportTeamHelp' | translate }}
+            </p>
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary">{{ 'contactSupportBtn' | translate }}</button>
+              <button class="btn btn-outline-primary">{{ 'viewFaqBtn' | translate }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

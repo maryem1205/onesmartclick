@@ -1,0 +1,316 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-graph-up-arrow display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Analytics détaillés</h1>
+          <p class="feature-subtitle mb-4">
+            Suivez vos performances avec des analyses complètes et des recommandations personnalisées
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Métriques</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Précision</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Monitoring</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Transformez les données en décisions</h2>
+          <p class="section-description">
+            Notre système d'analytics avancé analyse chaque aspect de vos performances sociales 
+            pour vous fournir des insights actionnels et des recommandations précises.
+          </p>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités principales</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-bar-chart text-info"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Rapports de performance</h4>
+                <p>Tableaux de bord interactifs avec visualisations en temps réel</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-people text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Analyse démographique</h4>
+                <p>Compréhension profonde de votre audience et de ses comportements</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-trending-up text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Suivi des tendances</h4>
+                <p>Détection des tendances émergentes et analyse concurrentielle</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-lightbulb text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Recommandations IA</h4>
+                <p>Suggestions personnalisées pour optimiser votre stratégie</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Metrics Overview -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Métriques disponibles</h3>
+          <div class="metrics-grid">
+            <div class="metric-category">
+              <h4><i class="bi bi-eye text-primary"></i> Engagement</h4>
+              <ul>
+                <li>Taux d'engagement global</li>
+                <li>Likes, commentaires, partages</li>
+                <li>Temps de consultation moyen</li>
+                <li>Taux de clics (CTR)</li>
+              </ul>
+            </div>
+            
+            <div class="metric-category">
+              <h4><i class="bi bi-people text-success"></i> Audience</h4>
+              <ul>
+                <li>Démographie (âge, genre, localisation)</li>
+                <li>Comportement et intérêts</li>
+                <li>Heures de connexion</li>
+                <li>Taux de croissance</li>
+              </ul>
+            </div>
+            
+            <div class="metric-category">
+              <h4><i class="bi bi-graph-up text-info"></i> Performance</h4>
+              <ul>
+                <li>Portée et impressions</li>
+                <li>Taux de conversion</li>
+                <li>ROI des campagnes</li>
+                <li>Comparaison période</li>
+              </ul>
+            </div>
+            
+            <div class="metric-category">
+              <h4><i class="bi bi-trophy text-warning"></i> Contenu</h4>
+              <ul>
+                <li>Posts les plus performants</li>
+                <li>Meilleurs formats</li>
+                <li>Hashtags efficaces</li>
+                <li>Thèmes populaires</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Preview -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Tableaux de bord personnalisables</h3>
+          <div class="dashboard-preview">
+            <div class="dashboard-widget">
+              <div class="widget-header">
+                <h5>Performance globale</h5>
+                <span class="widget-period">30 derniers jours</span>
+              </div>
+              <div class="widget-content">
+                <div class="metric-highlight">
+                  <span class="metric-value">+24%</span>
+                  <span class="metric-label">Engagement</span>
+                </div>
+                <div class="mini-chart">
+                  <div class="chart-bar" style="height: 60%"></div>
+                  <div class="chart-bar" style="height: 80%"></div>
+                  <div class="chart-bar" style="height: 45%"></div>
+                  <div class="chart-bar" style="height: 90%"></div>
+                  <div class="chart-bar" style="height: 75%"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dashboard-widget">
+              <div class="widget-header">
+                <h5>Audience</h5>
+                <span class="widget-period">Répartition</span>
+              </div>
+              <div class="widget-content">
+                <div class="audience-segment">
+                  <div class="segment-item">
+                    <div class="segment-color" style="background: #007bff"></div>
+                    <span>18-24 ans (35%)</span>
+                  </div>
+                  <div class="segment-item">
+                    <div class="segment-color" style="background: #28a745"></div>
+                    <span>25-34 ans (40%)</span>
+                  </div>
+                  <div class="segment-item">
+                    <div class="segment-color" style="background: #ffc107"></div>
+                    <span>35+ ans (25%)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI Insights -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Insights powered by IA</h3>
+          <div class="insights-list">
+            <div class="insight-item">
+              <div class="insight-icon">
+                <i class="bi bi-lightbulb-fill text-warning"></i>
+              </div>
+              <div class="insight-content">
+                <h5>Opportunité détectée</h5>
+                <p>Votre audience est la plus active le mardi à 19h. Planifiez vos publications importantes à ce moment pour +40% d'engagement.</p>
+              </div>
+            </div>
+            
+            <div class="insight-item">
+              <div class="insight-icon">
+                <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+              </div>
+              <div class="insight-content">
+                <h5>Alerte performance</h5>
+                <p>Le taux d'engagement sur Instagram a baissé de 15% cette semaine. Considérez tester du contenu vidéo.</p>
+              </div>
+            </div>
+            
+            <div class="insight-item">
+              <div class="insight-icon">
+                <i class="bi bi-graph-up-arrow-fill text-success"></i>
+              </div>
+              <div class="insight-content">
+                <h5>Tendance identifiée</h5>
+                <p>Les posts avec des questions obtiennent 2.5x plus de commentaires. Intégrez plus de contenu interactif.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reports -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Rapports automatisés</h3>
+          <div class="reports-features">
+            <div class="report-feature">
+              <i class="bi bi-file-earmark-pdf text-danger"></i>
+              <h5>Rapports PDF</h5>
+              <p>Exportez des rapports professionnels prêts à présenter</p>
+            </div>
+            
+            <div class="report-feature">
+              <i class="bi bi-envelope text-primary"></i>
+              <h5>Envoi automatique</h5>
+              <p>Recevez des rapports hebdomadaires par email</p>
+            </div>
+            
+            <div class="report-feature">
+              <i class="bi bi-calendar-check text-success"></i>
+              <h5>Planification</h5>
+              <p>Générez des rapports selon votre calendrier</p>
+            </div>
+            
+            <div class="report-feature">
+              <i class="bi bi-share text-info"></i>
+              <h5>Partage facile</h5>
+              <p>Partagez les insights avec votre équipe</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages concrets</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-graph-up text-primary"></i>
+              <div>
+                <h5>+60% de ROI</h5>
+                <p>Optimisation basée sur les données réelles</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-clock text-success"></i>
+              <div>
+                <h5>-8h par semaine</h5>
+                <p>Automatisation complète de l'analyse</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-bullseye text-info"></i>
+              <div>
+                <h5>+45% de conversion</h5>
+                <p>Ciblage précis de l'audience</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient-info rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à maîtriser vos données ?</h3>
+            <p class="mb-4">Transformez chaque métrique en avantage compétitif</p>
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-graph-up-arrow me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

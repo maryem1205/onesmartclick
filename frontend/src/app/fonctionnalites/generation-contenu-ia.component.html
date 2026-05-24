@@ -1,0 +1,223 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-robot display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Génération de contenu IA</h1>
+          <p class="feature-subtitle mb-4">
+            Créez automatiquement du contenu engageant et personnalisé avec notre intelligence artificielle avancée
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">10x</div>
+              <div class="stat-label">Plus rapide</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">95%</div>
+              <div class="stat-label">Satisfaction</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Disponible</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Révolutionnez votre création de contenu</h2>
+          <p class="section-description">
+            Notre IA analyse votre marque, votre audience et vos objectifs pour générer du contenu 
+            parfaitement adapté à chaque plateforme. Fini le syndrome de la page blanche !
+          </p>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités principales</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-magic text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Génération automatique</h4>
+                <p>Créez des posts, articles et descriptions en quelques secondes</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-translate text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Multi-langues</h4>
+                <p>Support de plus de 20 langues avec traduction automatique</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-palette text-info"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Ton de voix personnalisé</h4>
+                <p>Adaptez le style à l'identité de votre marque</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-hash text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Hashtags intelligents</h4>
+                <p>Génération automatique de hashtags pertinents et tendances</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How it Works -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Comment ça fonctionne ?</h3>
+          <div class="steps-timeline">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Analyse de votre marque</h4>
+                <p>L'IA étudie votre identité visuelle, votre ton et vos valeurs</p>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Compréhension de votre audience</h4>
+                <p>Analyse démographique et comportementale de vos abonnés</p>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Génération de contenu</h4>
+                <p>Création de posts optimisés pour chaque plateforme spécifique</p>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Optimization continue</h4>
+                <p>Apprentissage des performances pour améliorer les futures créations</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Content Types -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Types de contenu générés</h3>
+          <div class="content-types-grid">
+            <div class="content-type-card">
+              <i class="bi bi-chat-square-text text-primary"></i>
+              <h5>Posts réseaux sociaux</h5>
+              <p>Facebook, Instagram, Twitter, LinkedIn</p>
+            </div>
+            
+            <div class="content-type-card">
+              <i class="bi bi-newspaper text-success"></i>
+              <h5>Articles de blog</h5>
+              <p>Articles optimisés SEO et engageants</p>
+            </div>
+            
+            <div class="content-type-card">
+              <i class="bi bi-envelope text-info"></i>
+              <h5>Newsletters</h5>
+              <p>Campagnes email personnalisées</p>
+            </div>
+            
+            <div class="content-type-card">
+              <i class="bi bi-camera-video text-warning"></i>
+              <h5>Scripts vidéo</h5>
+              <p>Scénarios pour YouTube et TikTok</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages concrets</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-clock-history text-primary"></i>
+              <div>
+                <h5>Gagnez 10 heures par semaine</h5>
+                <p>Automatisation complète de la création de contenu</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-graph-up-arrow text-success"></i>
+              <div>
+                <h5>+300% d'engagement</h5>
+                <p>Contenu optimisé pour maximiser les interactions</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-currency-dollar text-info"></i>
+              <div>
+                <h5>Économisez 70% des coûts</h5>
+                <p>Remplacement des agences de contenu coûteuses</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à révolutionner votre contenu ?</h3>
+            <p class="mb-4">Rejoignez des milliers d'entreprises qui utilisent déjà notre IA</p>
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-rocket-takeoff me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

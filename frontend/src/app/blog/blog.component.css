@@ -1,0 +1,52 @@
+.blog-page {
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.featured-image {
+  border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.list-group-item {
+  transition: background-color 0.3s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f8f9fa;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #001f3f 0%, #003366 25%, #0052cc 50%, #3385ff 75%, #66a3ff 100%);
+  border: 1px solid rgba(102, 163, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 82, 204, 0.3);
+}
+
+@media (max-width: 768px) {
+  .featured-image {
+    border-radius: 0.375rem 0.375rem 0 0;
+    height: 200px !important;
+  }
+  
+  .display-4 {
+    font-size: 2.5rem;
+  }
+}

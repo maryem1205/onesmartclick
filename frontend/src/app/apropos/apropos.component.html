@@ -1,0 +1,62 @@
+<section class="about-us-hero d-flex align-items-center bg-white position-relative">
+  <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+    (particlesLoaded)="particlesLoaded($event)" class="particles-background"></ngx-particles>
+  <div class="container position-relative z-1">
+    <div class="row align-items-center">
+      <!-- Left side text -->
+      <div class="col-lg-5 about-content">
+        <h1 class="about-title">{{ 'ourVision' | translate }}</h1>
+        <div class="title-divider"></div>
+        <p class="about-description">
+          {{ 'visionDesc' | translate }}
+        </p>
+      </div>
+      <!-- Right side image -->
+      <div class="col-lg-7 text-center position-relative">
+        <img src="/images/about_us_social.png" alt="Concept OneSmartClick"
+          class="about-image img-fluid floating-animation" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Founders Section -->
+<section class="founders-section py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title text-dark fw-bold">{{ 'theFounders' | translate }}</h2>
+      <div class="title-divider mx-auto mt-2" style="background-color: #3d60ad;"></div>
+      <p class="text-muted mt-3">{{ 'innovativeMinds' | translate }}</p>
+    </div>
+    <div class="row justify-content-center g-4">
+      <!-- Founder 1 -->
+      <div class="col-md-5">
+        <div class="founder-card p-4 text-center bg-white rounded-4 shadow-sm h-100 border-0 transition-hover">
+          <div class="founder-avatar mx-auto mb-4 mt-2">
+            <img src="https://ui-avatars.com/api/?name=Mariem+Abdennabi&background=272a4b&color=fff&size=120"
+              alt="Mariem Abdennabi" class="rounded-circle img-fluid shadow">
+          </div>
+          <h4 class="founder-name fw-bold" style="color: #272a4b;">Mariem Abdennabi</h4>
+          <span class="founder-role fw-semibold d-block mb-3" style="color: #3d60ad;">{{ 'cofounderCEO' | translate }}</span>
+          <p class="text-muted small px-3 line-height-lg">
+            {{ 'founder1Desc' | translate }}
+          </p>
+        </div>
+      </div>
+      <!-- Founder 2 -->
+      <div class="col-md-5">
+        <div class="founder-card p-4 text-center bg-white rounded-4 shadow-sm h-100 border-0 transition-hover">
+          <div class="founder-avatar mx-auto mb-4 mt-2">
+            <img src="https://ui-avatars.com/api/?name=Rhym+Gharbi&background=3d60ad&color=fff&size=120"
+              alt="Rhym Gharbi" class="rounded-circle img-fluid shadow">
+          </div>
+          <h4 class="founder-name fw-bold" style="color: #272a4b;">Rhym Gharbi</h4>
+          <span class="founder-role fw-semibold d-block mb-3" style="color: #3d60ad;">{{ 'cofounderCTO' | translate }}</span>
+          <p class="text-muted small px-3 line-height-lg">
+            {{ 'founder2Desc' | translate }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

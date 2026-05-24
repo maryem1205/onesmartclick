@@ -1,0 +1,193 @@
+<div class="support-page-container">
+  <!-- Bouton de retour -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <button class="btn-back-dashboard" (click)="goBackToDashboard()" *ngIf="isUserConnected()">
+        <i class="bi bi-house-door me-2"></i>
+        {{ 'backToDashboard' | translate }}
+      </button>
+      <button class="btn-back-home" (click)="goBackToHome()" *ngIf="!isUserConnected()">
+        <i class="bi bi-house-door me-2"></i>
+        {{ 'backToHome' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Branding Section -->
+    <div class="col-lg-6 d-none d-lg-flex support-branding">
+      <div class="support-branding-content">
+        <div class="branding-logo mb-4">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 50px; height: 50px;">
+            <defs>
+              <linearGradient id="supportLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#001f3f;stop-opacity:1" />
+                <stop offset="25%" style="stop-color:#003366;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#0052cc;stop-opacity:1" />
+                <stop offset="75%" style="stop-color:#3385ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#66a3ff;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#supportLogoGradient)"/>
+            <circle cx="24" cy="12" r="3" fill="white" opacity="0.95"/>
+            <circle cx="36" cy="24" r="3" fill="white" opacity="0.95"/>
+            <circle cx="24" cy="36" r="3" fill="white" opacity="0.95"/>
+            <circle cx="12" cy="24" r="3" fill="white" opacity="0.95"/>
+            <path d="M24 15 L24 12 M33 24 L36 24 M24 33 L24 36 M15 24 L12 24" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="24" cy="24" r="6" fill="white" opacity="0.2"/>
+            <path d="M18 18 L24 24 L18 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="24" cy="24" r="2" fill="white"/>
+          </svg>
+        </div>
+        <h1 class="branding-title mb-3">{{ 'supportHelpCenter' | translate }}</h1>
+        <p class="branding-description mb-4">
+          {{ 'supportDesc' | translate }}
+        </p>
+        <div class="support-features">
+          <div class="feature-item">
+            <i class="bi bi-clock-history feature-icon"></i>
+            <h5>{{ 'quickResponse' | translate }}</h5>
+            <p>{{ 'quickResponseDesc' | translate }}</p>
+          </div>
+          <div class="feature-item">
+            <i class="bi bi-shield-check feature-icon"></i>
+            <h5>{{ 'secureSupport' | translate }}</h5>
+            <p>{{ 'secureSupportDesc' | translate }}</p>
+          </div>
+          <div class="feature-item">
+            <i class="bi bi-headset feature-icon"></i>
+            <h5>{{ 'availableExperts' | translate }}</h5>
+            <p>{{ 'availableExpertsDesc' | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column - Support Form -->
+    <div class="col-lg-6 support-form-section">
+      <div class="support-form-container">
+        <div class="particles-background">
+          <ngx-particles 
+            id="support-particles"
+            [options]="particlesOptions"
+            (particlesInit)="particlesInit($event)"
+            (particlesLoaded)="particlesLoaded($event)">
+          </ngx-particles>
+        </div>
+        
+        <div class="form-overlay">
+          <h2 class="form-title mb-4">{{ 'sendMessage' | translate }}</h2>
+          
+          <!-- Success Message -->
+          <div class="alert alert-success mb-4" *ngIf="successMessage">
+            <i class="bi bi-check-circle me-2"></i>
+            {{ successMessage }}
+          </div>
+
+          <!-- Error Message -->
+          <div class="alert alert-danger mb-4" *ngIf="errorMessage">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ errorMessage }}
+          </div>
+
+          <form (ngSubmit)="onSubmit()" class="support-form">
+            <div class="mb-3">
+              <label for="name" class="form-label">{{ 'fullName' | translate }}</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                class="form-control" 
+                [(ngModel)]="supportForm.name"
+                required
+                [disabled]="isLoading"
+                [placeholder]="'enterFullName' | translate"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">{{ 'emailAddressSupport' | translate }}</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-control" 
+                [(ngModel)]="supportForm.email"
+                required
+                [disabled]="isLoading"
+                [placeholder]="'emailPlaceholder' | translate"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="subject" class="form-label">{{ 'subject' | translate }}</label>
+              <input 
+                type="text" 
+                id="subject" 
+                name="subject" 
+                class="form-control" 
+                [(ngModel)]="supportForm.subject"
+                required
+                [disabled]="isLoading"
+                [placeholder]="'describeBriefly' | translate"
+              />
+            </div>
+
+            <div class="mb-4">
+              <label for="message" class="form-label">{{ 'message' | translate }}</label>
+              <textarea 
+                id="message" 
+                name="message" 
+                class="form-control" 
+                rows="6" 
+                [placeholder]="'describeDetail' | translate"
+                [(ngModel)]="supportForm.message"
+                required
+                [disabled]="isLoading"
+              ></textarea>
+              <div class="char-count">
+                <span>{{ supportForm.message.length }}/500</span>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="isLoading">
+                <span *ngIf="!isLoading">
+                  <i class="bi bi-send me-2"></i>
+                  {{ 'sendAction' | translate }}
+                </span>
+                <span *ngIf="isLoading">
+                  <i class="bi bi-hourglass-split me-2"></i>
+                  {{ 'sending' | translate }}
+                </span>
+              </button>
+              
+              <button type="button" class="btn btn-outline-secondary" (click)="resetForm()" [disabled]="isLoading">
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                {{ 'resetAction' | translate }}
+              </button>
+            </div>
+          </form>
+
+          <!-- FAQ Section -->
+          <div class="faq-section mt-5" *ngIf="!successMessage">
+            <h5><i class="bi bi-question-circle me-2"></i>{{ 'faqTitle' | translate }}</h5>
+            <div class="faq-items">
+              <div class="faq-item">
+                <h6>{{ 'faqQ1' | translate }}</h6>
+                <p>{{ 'faqA1' | translate }}</p>
+              </div>
+              <div class="faq-item">
+                <h6>{{ 'faqQ2' | translate }}</h6>
+                <p>{{ 'faqA2' | translate }}</p>
+              </div>
+              <div class="faq-item">
+                <h6>{{ 'faqQ3' | translate }}</h6>
+                <p>{{ 'faqA3' | translate }}</p>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>

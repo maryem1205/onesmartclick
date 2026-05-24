@@ -1,0 +1,250 @@
+<div class="statut-page">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold text-dark mb-3">{{ 'statusTitle' | translate }}</h1>
+      <p class="lead text-muted">
+        {{ 'statusDesc' | translate }}
+      </p>
+    </div>
+
+    <!-- Overall Status -->
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 text-center">
+            <div class="status-indicator mb-3">
+              <div class="status-dot status-operational"></div>
+            </div>
+            <h2 class="fw-bold text-success mb-2">{{ 'allSystemsOperational' | translate }}</h2>
+            <p class="text-muted mb-0">
+              {{ 'lastUpdated' | translate }} <span id="lastUpdate">{{ 'updated2MinsAgo' | translate }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Status -->
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto">
+        <h3 class="fw-bold mb-4">{{ 'servicesStatus' | translate }}</h3>
+        
+        <!-- Platform Services -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="fw-bold mb-1">{{ 'platformService' | translate }}</h5>
+                <p class="text-muted mb-0">{{ 'platformServiceDesc' | translate }}</p>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-success mb-1">{{ 'operational' | translate }}</span>
+                <div class="small text-muted">{{ 'uptime999' | translate }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- API Services -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="fw-bold mb-1">{{ 'apiRestService' | translate }}</h5>
+                <p class="text-muted mb-0">{{ 'apiRestDesc' | translate }}</p>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-success mb-1">{{ 'operational' | translate }}</span>
+                <div class="small text-muted">{{ 'uptime998' | translate }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media Integrations -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="fw-bold mb-1">{{ 'socialIntegrationsService' | translate }}</h5>
+                <p class="text-muted mb-0">{{ 'socialIntegrationsDesc' | translate }}</p>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-success mb-1">{{ 'operational' | translate }}</span>
+                <div class="small text-muted">{{ 'uptime997' | translate }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Services -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="fw-bold mb-1">{{ 'aiServicesStatus' | translate }}</h5>
+                <p class="text-muted mb-0">{{ 'aiServicesDesc' | translate }}</p>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-success mb-1">{{ 'operational' | translate }}</span>
+                <div class="small text-muted">{{ 'uptime995' | translate }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="fw-bold mb-1">{{ 'databaseService' | translate }}</h5>
+                <p class="text-muted mb-0">{{ 'databaseDesc' | translate }}</p>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-success mb-1">{{ 'operational' | translate }}</span>
+                <div class="small text-muted">{{ 'uptime999' | translate }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Services -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="fw-bold mb-1">{{ 'emailServiceStatus' | translate }}</h5>
+                <p class="text-muted mb-0">{{ 'emailServiceDesc' | translate }}</p>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-warning mb-1">{{ 'slowdown' | translate }}</span>
+                <div class="small text-muted">{{ 'uptime992' | translate }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Incidents -->
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto">
+        <h3 class="fw-bold mb-4">{{ 'recentIncidents' | translate }}</h3>
+        
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="fw-bold mb-1">{{ 'emailSlowdown' | translate }}</h6>
+                <p class="text-muted mb-2">
+                  {{ 'emailSlowdownDesc' | translate }}
+                </p>
+                <small class="text-muted">
+                  <i class="bi bi-clock me-1"></i>
+                  {{ 'minsAgo30' | translate }}
+                </small>
+              </div>
+              <span class="badge bg-warning">{{ 'inProgress' | translate }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="fw-bold mb-1">{{ 'plannedMaintenanceDone' | translate }}</h6>
+                <p class="text-muted mb-2">
+                  {{ 'plannedMaintenanceDesc' | translate }}
+                </p>
+                <small class="text-muted">
+                  <i class="bi bi-check-circle me-1"></i>
+                  {{ 'resolved2HoursAgo' | translate }}
+                </small>
+              </div>
+              <span class="badge bg-success">{{ 'resolved' | translate }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="fw-bold mb-1">{{ 'fbApiOutage' | translate }}</h6>
+                <p class="text-muted mb-2">
+                  {{ 'fbApiOutageDesc' | translate }}
+                </p>
+                <small class="text-muted">
+                  <i class="bi bi-check-circle me-1"></i>
+                  {{ 'resolvedYesterday' | translate }}
+                </small>
+              </div>
+              <span class="badge bg-success">{{ 'resolved' | translate }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Uptime Metrics -->
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto">
+        <h3 class="fw-bold mb-4">{{ 'uptimeMetrics' | translate }}</h3>
+        
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="row text-center">
+              <div class="col-md-3 col-6 mb-3">
+                <div class="uptime-metric">
+                  <div class="metric-value text-success">99.9%</div>
+                  <div class="metric-label">{{ 'platformLabel' | translate }}</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6 mb-3">
+                <div class="uptime-metric">
+                  <div class="metric-value text-success">99.8%</div>
+                  <div class="metric-label">{{ 'apiLabel' | translate }}</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6 mb-3">
+                <div class="uptime-metric">
+                  <div class="metric-value text-success">99.7%</div>
+                  <div class="metric-label">{{ 'integrationsLabel' | translate }}</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6 mb-3">
+                <div class="uptime-metric">
+                  <div class="metric-value text-warning">99.2%</div>
+                  <div class="metric-label">{{ 'statusEmailLabel' | translate }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subscribe to Updates -->
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="card border-0 shadow-sm text-center p-4">
+          <h4 class="fw-bold mb-3">{{ 'stayInformed' | translate }}</h4>
+          <p class="text-muted mb-4">
+            {{ 'stayInformedDesc' | translate }}
+          </p>
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="input-group">
+                <input type="email" class="form-control" [placeholder]="'yourEmail' | translate">
+                <button class="btn btn-primary" type="button">{{ 'subscribe' | translate }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

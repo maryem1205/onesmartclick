@@ -1,0 +1,169 @@
+<div class="blog-page">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold text-dark mb-3">{{ 'blogTitle' | translate }}</h1>
+      <p class="lead text-muted">
+        {{ 'blogDesc' | translate }}
+      </p>
+    </div>
+
+    <!-- Featured Article -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="row g-0">
+            <div class="col-md-6">
+              <div class="featured-image bg-primary bg-gradient" style="height: 300px;">
+                <div class="d-flex align-items-center justify-content-center h-100">
+                  <i class="bi bi-lightning-charge text-white display-1"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <span class="badge bg-primary me-2">{{ 'featured' | translate }}</span>
+                  <small class="text-muted">{{ 'readTime15' | translate }}</small>
+                </div>
+                <h2 class="card-title h3 fw-bold mb-3">
+                  {{ 'blogArticle1Title' | translate }}
+                </h2>
+                <p class="card-text text-muted mb-4">
+                  {{ 'blogArticle1Desc' | translate }}
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <small class="text-muted">{{ 'publishedJan15' | translate }}</small>
+                  <button class="btn btn-primary btn-sm">{{ 'readMore' | translate }}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="row">
+      <div class="col-lg-8">
+        <h3 class="mb-4">{{ 'latestArticles' | translate }}</h3>
+        
+        <div class="row">
+          <!-- Article 1 -->
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body p-4">
+                <div class="mb-3">
+                  <span class="badge bg-success me-2">{{ 'marketing' | translate }}</span>
+                  <small class="text-muted">{{ 'readTime8' | translate }}</small>
+                </div>
+                <h5 class="card-title fw-bold mb-3">
+                  {{ 'blogArticle2Title' | translate }}
+                </h5>
+                <p class="card-text text-muted mb-3">
+                  {{ 'blogArticle2Desc' | translate }}
+                </p>
+                <small class="text-muted">{{ 'dateJan10' | translate }}</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article 2 -->
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body p-4">
+                <div class="mb-3">
+                  <span class="badge bg-info me-2">{{ 'analytics' | translate }}</span>
+                  <small class="text-muted">{{ 'readTime12' | translate }}</small>
+                </div>
+                <h5 class="card-title fw-bold mb-3">
+                  {{ 'blogArticle3Title' | translate }}
+                </h5>
+                <p class="card-text text-muted mb-3">
+                  {{ 'blogArticle3Desc' | translate }}
+                </p>
+                <small class="text-muted">{{ 'dateJan8' | translate }}</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article 3 -->
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body p-4">
+                <div class="mb-3">
+                  <span class="badge bg-warning me-2">{{ 'content' | translate }}</span>
+                  <small class="text-muted">{{ 'readTime6' | translate }}</small>
+                </div>
+                <h5 class="card-title fw-bold mb-3">
+                  {{ 'blogArticle4Title' | translate }}
+                </h5>
+                <p class="card-text text-muted mb-3">
+                  {{ 'blogArticle4Desc' | translate }}
+                </p>
+                <small class="text-muted">{{ 'dateJan5' | translate }}</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article 4 -->
+          <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body p-4">
+                <div class="mb-3">
+                  <span class="badge bg-danger me-2">{{ 'trends' | translate }}</span>
+                  <small class="text-muted">{{ 'readTime10' | translate }}</small>
+                </div>
+                <h5 class="card-title fw-bold mb-3">
+                  {{ 'blogArticle5Title' | translate }}
+                </h5>
+                <p class="card-text text-muted mb-3">
+                  {{ 'blogArticle5Desc' | translate }}
+                </p>
+                <small class="text-muted">{{ 'dateJan3' | translate }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <!-- Categories -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold mb-3">{{ 'categories' | translate }}</h5>
+            <div class="list-group list-group-flush">
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                {{ 'digitalMarketing' | translate }} <span class="badge bg-primary float-end">12</span>
+              </a>
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                {{ 'analytics' | translate }} <span class="badge bg-primary float-end">8</span>
+              </a>
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                {{ 'contentCreation' | translate }} <span class="badge bg-primary float-end">15</span>
+              </a>
+              <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                {{ 'trends' | translate }} <span class="badge bg-primary float-end">6</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold mb-3">{{ 'newsletterTitle' | translate }}</h5>
+            <p class="text-muted mb-3">
+              {{ 'blogNewsletterDesc' | translate }}
+            </p>
+            <div class="input-group">
+              <input type="email" class="form-control" [placeholder]="'yourEmail' | translate">
+              <button class="btn btn-primary" type="button">{{ 'subscribe' | translate }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

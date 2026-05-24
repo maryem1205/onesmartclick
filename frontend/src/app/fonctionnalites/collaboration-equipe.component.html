@@ -1,0 +1,374 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-people display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Collaboration d'équipe</h1>
+          <p class="feature-subtitle mb-4">
+            Travaillez ensemble efficacement avec des outils de collaboration avancés
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">Membres</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Sécurisé</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Sync</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Collaborez sans limites</h2>
+          <p class="section-description">
+            Notre plateforme de collaboration permet à votre équipe de travailler ensemble 
+            de manière transparente, avec des rôles définis, des flux d'approbation et 
+            une communication intégrée.
+          </p>
+        </section>
+
+        <!-- Team Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités d'équipe</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-person-badge text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Gestion des rôles</h4>
+                <p>Définissez des permissions précises pour chaque membre de l'équipe</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-check-circle text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Flux d'approbation</h4>
+                <p>Validez le contenu avant publication avec des workflows personnalisés</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-chat-dots text-info"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Commentaires en temps réel</h4>
+                <p>Collaborez directement sur les publications avec des commentaires</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-calendar-week text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Calendrier partagé</h4>
+                <p>Visualisez et gérez le planning de toute l'équipe</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team Roles -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Rôles et permissions</h3>
+          <div class="roles-grid">
+            <div class="role-card">
+              <div class="role-icon">
+                <i class="bi bi-crown text-warning"></i>
+              </div>
+              <h5>Administrateur</h5>
+              <ul>
+                <li>Gestion complète de l'équipe</li>
+                <li>Configuration des comptes</li>
+                <li>Accès à tous les rapports</li>
+                <li>Gestion des facturations</li>
+              </ul>
+            </div>
+            
+            <div class="role-card">
+              <div class="role-icon">
+                <i class="bi bi-person-check text-primary"></i>
+              </div>
+              <h5>Manager</h5>
+              <ul>
+                <li>Validation du contenu</li>
+                <li>Planification des publications</li>
+                <li>Gestion des membres</li>
+                <li>Rapports d'équipe</li>
+              </ul>
+            </div>
+            
+            <div class="role-card">
+              <div class="role-icon">
+                <i class="bi bi-pencil-square text-success"></i>
+              </div>
+              <h5>Créateur</h5>
+              <ul>
+                <li>Création de contenu</li>
+                <li>Proposition de publications</li>
+                <li>Analytics de base</li>
+                <li>Collaboration sur les drafts</li>
+              </ul>
+            </div>
+            
+            <div class="role-card">
+              <div class="role-icon">
+                <i class="bi bi-eye text-info"></i>
+              </div>
+              <h5>Observateur</h5>
+              <ul>
+                <li>Consultation uniquement</li>
+                <li>Visualisation des rapports</li>
+                <li>Accès au calendrier</li>
+                <li>Sans droits de modification</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Workflow Preview -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Workflow de collaboration</h3>
+          <div class="workflow-diagram">
+            <div class="workflow-step">
+              <div class="step-icon">
+                <i class="bi bi-lightbulb"></i>
+              </div>
+              <h5>Idée</h5>
+              <p>Proposition de contenu</p>
+            </div>
+            
+            <div class="workflow-arrow">→</div>
+            
+            <div class="workflow-step">
+              <div class="step-icon">
+                <i class="bi bi-pencil"></i>
+              </div>
+              <h5>Création</h5>
+              <p>Rédaction et design</p>
+            </div>
+            
+            <div class="workflow-arrow">→</div>
+            
+            <div class="workflow-step">
+              <div class="step-icon">
+                <i class="bi bi-chat"></i>
+              </div>
+              <h5>Review</h5>
+              <p>Commentaires et révisions</p>
+            </div>
+            
+            <div class="workflow-arrow">→</div>
+            
+            <div class="workflow-step">
+              <div class="step-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <h5>Approbation</h5>
+              <p>Validation finale</p>
+            </div>
+            
+            <div class="workflow-arrow">→</div>
+            
+            <div class="workflow-step">
+              <div class="step-icon">
+                <i class="bi bi-send"></i>
+              </div>
+              <h5>Publication</h5>
+              <p>Diffusion programmée</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collaboration Tools -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Outils de collaboration</h3>
+          <div class="tools-grid">
+            <div class="tool-item">
+              <div class="tool-icon">
+                <i class="bi bi-file-earmark-text text-primary"></i>
+              </div>
+              <div class="tool-content">
+                <h5>Documents partagés</h5>
+                <p>Stockage centralisé des briefs et guidelines</p>
+              </div>
+            </div>
+            
+            <div class="tool-item">
+              <div class="tool-icon">
+                <i class="bi bi-megaphone text-success"></i>
+              </div>
+              <div class="tool-content">
+                <h5>Notifications d'équipe</h5>
+                <p>Alertes pour nouvelles publications et commentaires</p>
+              </div>
+            </div>
+            
+            <div class="tool-item">
+              <div class="tool-icon">
+                <i class="bi bi-tags text-info"></i>
+              </div>
+              <div class="tool-content">
+                <h5>Étiquetage de contenu</h5>
+                <p>Organisez par campagnes et thèmes</p>
+              </div>
+            </div>
+            
+            <div class="tool-item">
+              <div class="tool-icon">
+                <i class="bi bi-clock-history text-warning"></i>
+              </div>
+              <div class="tool-content">
+                <h5>Historique des modifications</h5>
+                <p>Suivi complet des changements et approbations</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team Analytics -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Analytics d'équipe</h3>
+          <div class="team-analytics">
+            <div class="analytics-card">
+              <h5>Performance individuelle</h5>
+              <div class="member-stats">
+                <div class="member-stat">
+                  <div class="member-avatar">JD</div>
+                  <div class="member-info">
+                    <span class="member-name">Jean Dupont</span>
+                    <span class="member-metric">42 posts créés</span>
+                  </div>
+                  <div class="member-performance">+24%</div>
+                </div>
+                
+                <div class="member-stat">
+                  <div class="member-avatar">ML</div>
+                  <div class="member-info">
+                    <span class="member-name">Marie Laurent</span>
+                    <span class="member-metric">38 posts créés</span>
+                  </div>
+                  <div class="member-performance">+18%</div>
+                </div>
+                
+                <div class="member-stat">
+                  <div class="member-avatar">TB</div>
+                  <div class="member-info">
+                    <span class="member-name">Thomas Bernard</span>
+                    <span class="member-metric">35 posts créés</span>
+                  </div>
+                  <div class="member-performance">+31%</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="analytics-card">
+              <h5>Collaboration metrics</h5>
+              <div class="collab-metrics">
+                <div class="metric-row">
+                  <span>Temps moyen d'approbation</span>
+                  <strong>2.3 heures</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Taux de collaboration</span>
+                  <strong>87%</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Publications validées</span>
+                  <strong>156 / 168</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Efficacité d'équipe</span>
+                  <strong>+42%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages de la collaboration</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-rocket-takeoff text-primary"></i>
+              <div>
+                <h5>+60% de productivité</h5>
+                <p>Travaillez plus efficacement en équipe</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-shield-check text-success"></i>
+              <div>
+                <h5>Qualité garantie</h5>
+                <p>Validation à plusieurs niveaux avant publication</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-lightbulb text-warning"></i>
+              <div>
+                <h5>Creativité boostée</h5>
+                <p>Idées et feedback de toute l'équipe</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient-purple rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à collaborer en équipe ?</h3>
+            <p class="mb-4">Transformez votre façon de travailler ensemble</p>
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-people me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

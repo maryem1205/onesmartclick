@@ -1,0 +1,159 @@
+<div class="signup-page-container">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Signup Form -->
+    <div class="col-lg-6 signup-form-section">
+      <div class="signup-form-container">
+        <div class="signup-form-header mb-4">
+          <h2 class="app-name mb-3">OneSmartClick</h2>
+          <h1 class="welcome-title mb-3">{{ 'createAccount' | translate }}</h1>
+          <p class="login-prompt">
+            {{ 'alreadyHaveAccount' | translate }} 
+            <a routerLink="/login" class="login-link">{{ 'logInNow' | translate }}</a>
+          </p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #signupFormRef="ngForm" class="signup-form">
+          <div class="row mb-4">
+            <div class="col-6 form-field pe-2">
+              <input
+                type="text"
+                class="form-input"
+                id="firstName"
+                name="firstName"
+                [placeholder]="'firstNameInput' | translate"
+                [(ngModel)]="signupForm.firstName"
+                required
+                [disabled]="isLoading"
+              />
+            </div>
+            <div class="col-6 form-field ps-2">
+              <input
+                type="text"
+                class="form-input"
+                id="lastName"
+                name="lastName"
+                [placeholder]="'lastNameInput' | translate"
+                [(ngModel)]="signupForm.lastName"
+                required
+                [disabled]="isLoading"
+              />
+            </div>
+          </div>
+
+          <div class="form-field mb-4">
+            <input
+              type="email"
+              class="form-input"
+              id="email"
+              name="email"
+              [placeholder]="'emailAddress' | translate"
+              [(ngModel)]="signupForm.email"
+              required
+              [disabled]="isLoading"
+            />
+          </div>
+
+          <div class="form-field mb-4">
+            <input
+              type="password"
+              class="form-input"
+              id="password"
+              name="password"
+              [placeholder]="'passwordInput' | translate"
+              [(ngModel)]="signupForm.password"
+              required
+              [disabled]="isLoading"
+            />
+          </div>
+
+          <div class="form-field mb-4">
+            <input
+              type="password"
+              class="form-input"
+              id="confirmPassword"
+              name="confirmPassword"
+              [placeholder]="'confirmPassword' | translate"
+              [(ngModel)]="signupForm.confirmPassword"
+              required
+              [disabled]="isLoading"
+            />
+          </div>
+
+          <div class="alert alert-danger mb-3" *ngIf="errorMessage" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" class="btn-signup-primary" [disabled]="isLoading">
+            <span *ngIf="!isLoading">{{ 'signupTitle' | translate }}</span>
+            <span *ngIf="isLoading">{{ 'creatingAccount' | translate }}</span>
+          </button>
+        </form>
+
+        <button class="btn-signup-google" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-2">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          {{ 'signupWithGoogle' | translate }}
+        </button>
+
+        <div class="terms-prompt mt-4">
+          <p class="terms-text">
+            {{ 'acceptTerms' | translate }} 
+            <a href="#" class="terms-link">{{ 'termsOfUse' | translate }}</a> 
+            {{ 'andOur' | translate }} 
+            <a href="#" class="terms-link">{{ 'privacyPolicyFull' | translate }}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column - Branding Section -->
+    <div class="col-lg-6 d-none d-lg-flex signup-branding">
+      <div class="signup-branding-content">
+        <button class="btn-back-home" (click)="goHome()" aria-label="Retour à l'accueil">
+          <i class="bi bi-house-door"></i>
+        </button>
+        <div class="branding-logo mb-4">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 50px; height: 50px;">
+            <defs>
+              <linearGradient id="signupLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#001f3f;stop-opacity:1" />
+                <stop offset="25%" style="stop-color:#003366;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#0052cc;stop-opacity:1" />
+                <stop offset="75%" style="stop-color:#3385ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#66a3ff;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#signupLogoGradient)"/>
+            <circle cx="24" cy="12" r="3" fill="white" opacity="0.95"/>
+            <circle cx="36" cy="24" r="3" fill="white" opacity="0.95"/>
+            <circle cx="24" cy="36" r="3" fill="white" opacity="0.95"/>
+            <circle cx="12" cy="24" r="3" fill="white" opacity="0.95"/>
+            <path d="M24 15 L24 12 M33 24 L36 24 M24 33 L24 36 M15 24 L12 24" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="24" cy="24" r="6" fill="white" opacity="0.2"/>
+            <path d="M18 18 L24 24 L18 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="24" cy="24" r="2" fill="white"/>
+          </svg>
+        </div>
+        <h1 class="branding-title">
+          {{ 'joinUs' | translate }} <span class="brand-highlight">OneSmartClick</span> ! 👋
+        </h1>
+        <p class="branding-description">
+          {{ 'platformDesc' | translate }}
+        </p>
+        <div class="branding-copyright">
+          <p>&copy; 2024 OneSmartClick. {{ 'allRightsReserved' | translate }}</p>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'signupParticles'" 
+          [options]="particlesOptions">
+        </ngx-particles>
+      </div>
+    </div>
+  </div>
+</div>

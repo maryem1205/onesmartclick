@@ -1,0 +1,176 @@
+<div class="contact-page">
+  <div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold text-dark mb-3">{{ 'contactUsTitle' | translate }}</h1>
+      <p class="lead text-muted">
+        {{ 'contactUsDesc' | translate }}
+      </p>
+    </div>
+
+    <div class="row">
+      <!-- Contact Form -->
+      <div class="col-lg-8 mb-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h3 class="card-title fw-bold mb-4">{{ 'sendMessage' | translate }}</h3>
+            <form>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="firstName" class="form-label">{{ 'firstNameStar' | translate }}</label>
+                  <input type="text" class="form-control" id="firstName" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="lastName" class="form-label">{{ 'lastNameStar' | translate }}</label>
+                  <input type="text" class="form-control" id="lastName" required>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="email" class="form-label">{{ 'emailStar' | translate }}</label>
+                  <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="phone" class="form-label">{{ 'contactPhone' | translate }}</label>
+                  <input type="tel" class="form-control" id="phone">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="subject" class="form-label">{{ 'subjectStar' | translate }}</label>
+                <select class="form-select" id="subject" required>
+                  <option value="">{{ 'chooseSubject' | translate }}</option>
+                  <option value="support">{{ 'techSupport' | translate }}</option>
+                  <option value="billing">{{ 'billing' | translate }}</option>
+                  <option value="feature">{{ 'featureRequest' | translate }}</option>
+                  <option value="partnership">{{ 'partnership' | translate }}</option>
+                  <option value="other">{{ 'other' | translate }}</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="message" class="form-label">{{ 'messageStar' | translate }}</label>
+                <textarea class="form-control" id="message" rows="6" required 
+                          [placeholder]="'describeRequest' | translate"></textarea>
+              </div>
+
+              <div class="mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="newsletter">
+                  <label class="form-check-label" for="newsletter">
+                    {{ 'newsletterOptIn' | translate }}
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-send me-2"></i>{{ 'sendAction' | translate }}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="col-lg-4">
+        <!-- Contact Info -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h4 class="card-title fw-bold mb-4">{{ 'contactInfo' | translate }}</h4>
+            
+            <div class="contact-item mb-4">
+              <div class="d-flex align-items-start">
+                <div class="contact-icon me-3">
+                  <i class="bi bi-geo-alt text-primary"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold">{{ 'address' | translate }}</h6>
+                  <p class="text-muted mb-0">
+                    123 Avenue des Champs-Élysées<br>
+                    75008 Paris, France
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item mb-4">
+              <div class="d-flex align-items-start">
+                <div class="contact-icon me-3">
+                  <i class="bi bi-telephone text-primary"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold">{{ 'phone' | translate }}</h6>
+                  <p class="text-muted mb-0">
+                    +33 1 23 45 67 89<br>
+                    Lun-Ven: 9h-18h
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item mb-4">
+              <div class="d-flex align-items-start">
+                <div class="contact-icon me-3">
+                  <i class="bi bi-envelope text-primary"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold">Email</h6>
+                  <p class="text-muted mb-0">
+                    support@onesmartclick.com<br>
+                    response@onesmartclick.com
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <h4 class="card-title fw-bold mb-3">{{ 'businessHours' | translate }}</h4>
+            <div class="hours-list">
+              <div class="d-flex justify-content-between mb-2">
+                <span>{{ 'mondayFriday' | translate }}</span>
+                <span class="fw-bold">9h - 18h</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>{{ 'saturday' | translate }}</span>
+                <span class="fw-bold">10h - 16h</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span>{{ 'sunday' | translate }}</span>
+                <span class="text-muted">{{ 'closed' | translate }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h4 class="card-title fw-bold mb-3">{{ 'followUs' | translate }}</h4>
+            <div class="social-links">
+              <a href="#" class="social-link me-3">
+                <i class="bi bi-facebook fs-5"></i>
+              </a>
+              <a href="#" class="social-link me-3">
+                <i class="bi bi-twitter fs-5"></i>
+              </a>
+              <a href="#" class="social-link me-3">
+                <i class="bi bi-linkedin fs-5"></i>
+              </a>
+              <a href="#" class="social-link me-3">
+                <i class="bi bi-instagram fs-5"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="bi bi-youtube fs-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

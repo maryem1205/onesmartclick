@@ -1,0 +1,129 @@
+<div class="login-page-container">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Branding Section -->
+    <div class="col-lg-6 d-none d-lg-flex login-branding">
+      <div class="login-branding-content">
+        <button class="btn-back-home" (click)="goHome()" aria-label="Retour à l'accueil">
+          <i class="bi bi-house-door"></i>
+        </button>
+        <div class="branding-logo mb-4">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 50px; height: 50px;">
+            <defs>
+              <linearGradient id="loginLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#001f3f;stop-opacity:1" />
+                <stop offset="25%" style="stop-color:#003366;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#0052cc;stop-opacity:1" />
+                <stop offset="75%" style="stop-color:#3385ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#66a3ff;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#loginLogoGradient)"/>
+            <circle cx="24" cy="12" r="3" fill="white" opacity="0.95"/>
+            <circle cx="36" cy="24" r="3" fill="white" opacity="0.95"/>
+            <circle cx="24" cy="36" r="3" fill="white" opacity="0.95"/>
+            <circle cx="12" cy="24" r="3" fill="white" opacity="0.95"/>
+            <path d="M24 15 L24 12 M33 24 L36 24 M24 33 L24 36 M15 24 L12 24" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="24" cy="24" r="6" fill="white" opacity="0.2"/>
+            <path d="M18 18 L24 24 L18 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="24" cy="24" r="2" fill="white"/>
+          </svg>
+        </div>
+        <h1 class="branding-title">
+          {{ 'welcomeTo' | translate }} <span class="brand-highlight">OneSmartClick</span> ! 👋
+        </h1>
+        <p class="branding-description">
+          {{ 'platformDesc' | translate }}
+        </p>
+        <div class="branding-copyright">
+          <p>&copy; 2024 OneSmartClick. {{ 'allRightsReserved' | translate }}</p>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'loginParticles'" 
+          [options]="particlesOptions">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Login Form -->
+    <div class="col-lg-6 login-form-section">
+      <div class="login-form-container">
+        <div class="login-form-header mb-4">
+          <h2 class="app-name mb-3">OneSmartClick</h2>
+          <h1 class="welcome-title mb-3">{{ 'loginTitle' | translate }}</h1>
+        </div>
+
+        <div class="login-form-footer">
+          <p class="mb-2">
+            {{ 'noAccount' | translate }} 
+            <a routerLink="/signup" class="signup-link">{{ 'createAccountFree' | translate }}</a>
+          </p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" [formGroup]="loginForm" class="login-form">
+          <div class="form-field mb-4">
+            <input
+              type="email"
+              class="form-input"
+              id="email"
+              name="email"
+              [placeholder]="'emailAddress' | translate"
+              formControlName="email"
+              required
+            />
+            <div class="error-message" *ngIf="submitted && f['email'].errors">
+              <span *ngIf="f['email'].errors['required']">{{ 'emailRequired' | translate }}</span>
+              <span *ngIf="f['email'].errors['email']">{{ 'emailInvalid' | translate }}</span>
+            </div>
+          </div>
+
+          <div class="form-field mb-4">
+            <input
+              type="password"
+              class="form-input"
+              id="password"
+              name="password"
+              [placeholder]="'passwordInput' | translate"
+              formControlName="password"
+              required
+            />
+            <div class="error-message" *ngIf="submitted && f['password'].errors">
+              <span *ngIf="f['password'].errors['required']">{{ 'passwordRequired' | translate }}</span>
+              <span *ngIf="f['password'].errors['minlength']">{{ 'min6Chars' | translate }}</span>
+            </div>
+          </div>
+
+          <div class="alert alert-warning mb-3 d-flex align-items-center" *ngIf="accountNotFoundError" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewBox="0 0 16 16" role="img" aria-label="Warning:">
+              <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+            </svg>
+            <div>
+              {{ 'accountNotFound' | translate }}
+              <br>
+              <strong><a routerLink="/signup" class="alert-link">{{ 'createAccountToContinue' | translate }}</a></strong>.
+            </div>
+          </div>
+
+          <div class="alert alert-danger mb-3" *ngIf="errorMessage" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" class="btn-login-primary" [disabled]="isLoading">
+            <span *ngIf="!isLoading">{{ 'login' | translate }}</span>
+            <span *ngIf="isLoading">{{ 'loggingIn' | translate }}</span>
+          </button>
+        </form>
+
+        <div class="mt-3 text-center d-flex justify-content-center">
+          <asl-google-signin-button type="standard" size="large" [width]="300"></asl-google-signin-button>
+        </div>
+
+        <div class="forgot-password mt-4">
+          <span class="forgot-text">{{ 'forgotPassword' | translate }}</span>
+          <a routerLink="/forgot-password" class="forgot-link">{{ 'clickHere' | translate }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,265 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-calendar-check display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Planification intelligente</h1>
+          <p class="feature-subtitle mb-4">
+            Publiez au moment optimal pour maximiser votre portée et votre engagement automatiquement
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">85%</div>
+              <div class="stat-label">Plus d'engagement</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Automatisation</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">-2h</div>
+              <div class="stat-label">Par jour</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Optimisez votre calendrier de publication</h2>
+          <p class="section-description">
+            Notre système analyse les habitudes de votre audience et les tendances de chaque plateforme 
+            pour publier automatiquement au moment le plus propice. Maximisez votre visibilité sans effort.
+          </p>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités principales</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-clock-history text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Détection des meilleurs moments</h4>
+                <p>IA qui identifie les heures de pic d'activité de votre audience</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-calendar3 text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Calendrier visuel</h4>
+                <p>Interface intuitive pour planifier et visualiser vos publications</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-arrow-repeat text-info"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Publications récurrentes</h4>
+                <p>Automatisation des publications régulières et des campagnes</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-globe text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Adaptation fuseaux horaires</h4>
+                <p>Publication optimisée selon la localisation de votre audience</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How it Works -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Comment ça fonctionne ?</h3>
+          <div class="steps-timeline">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Analyse de l'audience</h4>
+                <p>Étude des habitudes de connexion et d'engagement de vos abonnés</p>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Détection des tendances</h4>
+                <p>Identification des sujets et formats populaires en temps réel</p>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Optimisation du timing</h4>
+                <p>Calcul des moments idéaux pour chaque type de contenu</p>
+              </div>
+            </div>
+            
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Publication automatique</h4>
+                <p>Diffusion au moment optimal avec ajustements en temps réel</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calendar Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités du calendrier</h3>
+          <div class="calendar-features">
+            <div class="calendar-feature-card">
+              <i class="bi bi-grid-3x3-gap text-success"></i>
+              <h5>Vue mensuelle/semaine/jour</h5>
+              <p>Visualisation flexible de votre planning</p>
+            </div>
+            
+            <div class="calendar-feature-card">
+              <i class="bi bi-palette text-primary"></i>
+              <h5>Personnalisation visuelle</h5>
+              <p>Catégorisation par couleur et type de contenu</p>
+            </div>
+            
+            <div class="calendar-feature-card">
+              <i class="bi bi-people text-info"></i>
+              <h5>Collaboration d'équipe</h5>
+              <p>Partage et validation des publications</p>
+            </div>
+            
+            <div class="calendar-feature-card">
+              <i class="bi bi-bell text-warning"></i>
+              <h5>Rappels et notifications</h5>
+              <p>Alertes avant publication et après analyse</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Platform Optimization -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Optimisation par plateforme</h3>
+          <div class="platform-grid">
+            <div class="platform-item">
+              <i class="bi bi-facebook text-primary"></i>
+              <div>
+                <h5>Facebook</h5>
+                <p>Meilleurs moments : 13h-15h, 19h-21h</p>
+                <small>Engagement maximal en milieu d'après-midi et soirée</small>
+              </div>
+            </div>
+            
+            <div class="platform-item">
+              <i class="bi bi-instagram text-danger"></i>
+              <div>
+                <h5>Instagram</h5>
+                <p>Meilleurs moments : 11h-13h, 19h-21h</p>
+                <small>Pics d'activité pendant les pauses déjeuner et soirée</small>
+              </div>
+            </div>
+            
+            <div class="platform-item">
+              <i class="bi bi-twitter text-info"></i>
+              <div>
+                <h5>Twitter</h5>
+                <p>Meilleurs moments : 8h-10h, 17h-19h</p>
+                <small>Optimal pendant les trajets et après le travail</small>
+              </div>
+            </div>
+            
+            <div class="platform-item">
+              <i class="bi bi-linkedin text-primary"></i>
+              <div>
+                <h5>LinkedIn</h5>
+                <p>Meilleurs moments : 8h-10h, 12h-13h</p>
+                <small>Professionnels actifs en début de journée et pause midi</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages mesurables</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-graph-up-arrow text-success"></i>
+              <div>
+                <h5>+85% d'engagement</h5>
+                <p>Publications au moment optimal augmentent les interactions</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-clock text-primary"></i>
+              <div>
+                <h5>-14h par semaine</h5>
+                <p>Automatisation complète de la planification</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-people text-info"></i>
+              <div>
+                <h5>+40% de portée</h5>
+                <p>Algorithmes favorisent les publications bien timed</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient-success rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à optimiser votre planning ?</h3>
+            <p class="mb-4">Laissez notre IA trouver les moments parfaits pour votre audience</p>
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-calendar-check me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

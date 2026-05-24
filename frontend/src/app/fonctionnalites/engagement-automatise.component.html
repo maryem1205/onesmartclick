@@ -1,0 +1,366 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-chat-dots display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Engagement automatisé</h1>
+          <p class="feature-subtitle mb-4">
+            Répondez automatiquement aux interactions pour maintenir une présence active 24/7
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">90%</div>
+              <div class="stat-label">Réponses instantanées</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Disponibilité</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">+200%</div>
+              <div class="stat-label">Engagement</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Ne manquez jamais une interaction</h2>
+          <p class="section-description">
+            Notre système d'engagement automatisé garantit que chaque commentaire, 
+            message et mention reçoive une réponse rapide et pertinente, même lorsque 
+            vous n'êtes pas disponible.
+          </p>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités d'automatisation</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-robot text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Réponses intelligentes</h4>
+                <p>IA qui comprend le contexte et génère des réponses pertinentes</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-chat-heart text-danger"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Sentiment analysis</h4>
+                <p>Détecte le ton émotionnel pour adapter les réponses</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-translate text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Multi-langues</h4>
+                <p>Répond automatiquement dans la langue de l'utilisateur</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-shield-check text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Modération intégrée</h4>
+                <p>Filtre automatiquement les contenus inappropriés</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Response Types -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Types de réponses automatisées</h3>
+          <div class="response-types">
+            <div class="response-type-card">
+              <div class="response-icon">
+                <i class="bi bi-chat-left-text"></i>
+              </div>
+              <h5>Commentaires</h5>
+              <p>Réponses personnalisées aux commentaires sur vos publications</p>
+              <div class="response-examples">
+                <span class="example-tag">Merci !</span>
+                <span class="example-tag">Question?</span>
+                <span class="example-tag">Idée</span>
+              </div>
+            </div>
+            
+            <div class="response-type-card">
+              <div class="response-icon">
+                <i class="bi bi-envelope"></i>
+              </div>
+              <h5>Messages privés</h5>
+              <p>Gestion automatique des messages directs et demandes d'information</p>
+              <div class="response-examples">
+                <span class="example-tag">Info</span>
+                <span class="example-tag">Support</span>
+                <span class="example-tag">Contact</span>
+              </div>
+            </div>
+            
+            <div class="response-type-card">
+              <div class="response-icon">
+                <i class="bi bi-at"></i>
+              </div>
+              <h5>Mentions</h5>
+              <p>Détection et réponse aux mentions de votre marque</p>
+              <div class="response-examples">
+                <span class="example-tag">Merci</span>
+                <span class="example-tag">Partage</span>
+                <span class="example-tag">Suivi</span>
+              </div>
+            </div>
+            
+            <div class="response-type-card">
+              <div class="response-icon">
+                <i class="bi bi-hash"></i>
+              </div>
+              <h5>Hashtags</h5>
+              <p>Surveillance et engagement sur les hashtags de marque</p>
+              <div class="response-examples">
+                <span class="example-tag">Tendance</span>
+                <span class="example-tag">Campagne</span>
+                <span class="example-tag">Event</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI Response Engine -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Moteur de réponse IA</h3>
+          <div class="ai-engine">
+            <div class="engine-diagram">
+              <div class="engine-step">
+                <div class="step-number">1</div>
+                <h5>Analyse du message</h5>
+                <p>Détection du langage, sentiment et intention</p>
+              </div>
+              
+              <div class="engine-step">
+                <div class="step-number">2</div>
+                <h5>Contexte utilisateur</h5>
+                <p>Historique des interactions et profil de l'utilisateur</p>
+              </div>
+              
+              <div class="engine-step">
+                <div class="step-number">3</div>
+                <h5>Génération de réponse</h5>
+                <p>Création d'une réponse adaptée et personnalisée</p>
+              </div>
+              
+              <div class="engine-step">
+                <div class="step-number">4</div>
+                <h5>Validation et envoi</h5>
+                <p>Vérification de la pertinence avant publication</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customization Rules -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Règles de personnalisation</h3>
+          <div class="rules-section">
+            <div class="rule-category">
+              <h4><i class="bi bi-clock text-primary"></i> Temps de réponse</h4>
+              <div class="rule-options">
+                <div class="rule-option">
+                  <label>Immédiat</label>
+                  <input type="checkbox" checked>
+                </div>
+                <div class="rule-option">
+                  <label>5 minutes</label>
+                  <input type="checkbox">
+                </div>
+                <div class="rule-option">
+                  <label>30 minutes</label>
+                  <input type="checkbox">
+                </div>
+              </div>
+            </div>
+            
+            <div class="rule-category">
+              <h4><i class="bi bi-person text-success"></i> Ton de voix</h4>
+              <div class="rule-options">
+                <div class="rule-option">
+                  <label>Professionnel</label>
+                  <input type="checkbox" checked>
+                </div>
+                <div class="rule-option">
+                  <label>Amical</label>
+                  <input type="checkbox">
+                </div>
+                <div class="rule-option">
+                  <label>Humoristique</label>
+                  <input type="checkbox">
+                </div>
+              </div>
+            </div>
+            
+            <div class="rule-category">
+              <h4><i class="bi bi-tags text-info"></i> Types de contenu</h4>
+              <div class="rule-options">
+                <div class="rule-option">
+                  <label>Questions</label>
+                  <input type="checkbox" checked>
+                </div>
+                <div class="rule-option">
+                  <label>Félicitations</label>
+                  <input type="checkbox" checked>
+                </div>
+                <div class="rule-option">
+                  <label>Plaintes</label>
+                  <input type="checkbox">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Performance Metrics -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Métriques de performance</h3>
+          <div class="metrics-dashboard">
+            <div class="metric-card">
+              <div class="metric-header">
+                <h5>Taux de réponse</h5>
+                <span class="metric-period">7 derniers jours</span>
+              </div>
+              <div class="metric-value">
+                <span class="value-number">94%</span>
+                <span class="value-change positive">+12%</span>
+              </div>
+              <div class="metric-chart">
+                <div class="chart-bar" style="height: 70%"></div>
+                <div class="chart-bar" style="height: 85%"></div>
+                <div class="chart-bar" style="height: 90%"></div>
+                <div class="chart-bar" style="height: 94%"></div>
+                <div class="chart-bar" style="height: 88%"></div>
+              </div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-header">
+                <h5>Temps moyen</h5>
+                <span class="metric-period">Réponse</span>
+              </div>
+              <div class="metric-value">
+                <span class="value-number">2.3 min</span>
+                <span class="value-change positive">-45%</span>
+              </div>
+              <div class="metric-chart">
+                <div class="chart-bar" style="height: 60%"></div>
+                <div class="chart-bar" style="height: 45%"></div>
+                <div class="chart-bar" style="height: 30%"></div>
+                <div class="chart-bar" style="height: 25%"></div>
+                <div class="chart-bar" style="height: 20%"></div>
+              </div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-header">
+                <h5>Satisfaction</h5>
+                <span class="metric-period">Utilisateurs</span>
+              </div>
+              <div class="metric-value">
+                <span class="value-number">4.8/5</span>
+                <span class="value-change positive">+0.3</span>
+              </div>
+              <div class="metric-chart">
+                <div class="chart-bar" style="height: 80%"></div>
+                <div class="chart-bar" style="height: 85%"></div>
+                <div class="chart-bar" style="height: 88%"></div>
+                <div class="chart-bar" style="height: 92%"></div>
+                <div class="chart-bar" style="height: 96%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages de l'automatisation</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-lightning-charge text-primary"></i>
+              <div>
+                <h5>Réactivité instantanée</h5>
+                <p>Vos clients obtiennent des réponses immédiates, 24/7</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-graph-up text-success"></i>
+              <div>
+                <h5>+200% d'engagement</h5>
+                <p>Plus d'interactions grâce aux réponses rapides</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-currency-dollar text-info"></i>
+              <div>
+                <h5>-60% de coûts</h5>
+                <p>Réduction des besoins en support client humain</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient-secondary rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à automatiser votre engagement ?</h3>
+            <p class="mb-4">Ne manquez jamais une opportunité d'interagir avec votre audience</p>
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-chat-dots me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

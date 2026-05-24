@@ -1,0 +1,116 @@
+<div class="container-fluid py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <!-- Header Section -->
+      <section class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-4">
+          Fonctionnalités <span class="text-primary">OneSmartClick</span>
+        </h1>
+        <p class="lead mb-4">
+          Découvrez toutes les fonctionnalités qui font de OneSmartClick la solution complète 
+          pour votre gestion des réseaux sociaux.
+        </p>
+      </section>
+
+      <!-- Main Features Grid -->
+      <section class="features-grid mb-5">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6" *ngFor="let feature of features">
+            <div class="feature-card h-100">
+              <div class="feature-icon">
+                <i class="bi {{ feature.icon }} display-4 text-{{ feature.color }}"></i>
+              </div>
+              <h4 class="feature-title">{{ feature.title }}</h4>
+              <p class="feature-description">{{ feature.description }}</p>
+              <button class="btn btn-outline-{{ feature.color }} btn-sm" (click)="learnMore(feature.title)">
+                En savoir plus
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Features -->
+      <section class="detailed-features mb-5">
+        <h2 class="text-center mb-4">Fonctionnalités avancées</h2>
+        
+        <!-- AI Content Generation -->
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-6">
+            <div class="feature-detail">
+              <h3><i class="bi bi-robot text-primary me-2"></i>Génération de contenu IA</h3>
+              <p>Notre IA analyse votre audience et votre marque pour créer du contenu pertinent et engageant.</p>
+              <ul class="feature-list">
+                <li>Posts optimisés pour chaque plateforme</li>
+                <li>Hashtags pertinents automatiquement</li>
+                <li>Ton de voix personnalisable</li>
+                <li>Génération en plusieurs langues</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="feature-visual bg-light rounded p-4 text-center">
+              <i class="bi bi-cpu display-1 text-primary"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Scheduling -->
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-6 order-lg-2">
+            <div class="feature-detail">
+              <h3><i class="bi bi-calendar-check text-success me-2"></i>Planification intelligente</h3>
+              <p>Publiez au bon moment pour maximiser votre portée et votre engagement.</p>
+              <ul class="feature-list">
+                <li>Analyse des meilleurs moments de publication</li>
+                <li>Calendrier de contenu visuel</li>
+                <li>Publications récurrentes automatiques</li>
+                <li>Adaptation aux fuseaux horaires</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6 order-lg-1">
+            <div class="feature-visual bg-light rounded p-4 text-center">
+              <i class="bi bi-calendar3 display-1 text-success"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Dashboard -->
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-6">
+            <div class="feature-detail">
+              <h3><i class="bi bi-graph-up-arrow text-info me-2"></i>Analytics détaillés</h3>
+              <p>Suivez vos performances avec des analyses complètes et des recommandations personnalisées.</p>
+              <ul class="feature-list">
+                <li>Rapports de performance détaillés</li>
+                <li>Analyse de l'audience démographique</li>
+                <li>Suivi des tendances et concurrents</li>
+                <li>Recommandations d'optimisation</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="feature-visual bg-light rounded p-4 text-center">
+              <i class="bi bi-bar-chart display-1 text-info"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section text-center">
+        <div class="bg-gradient rounded p-5">
+          <h2 class="mb-3">Prêt à essayer ces fonctionnalités ?</h2>
+          <p class="lead mb-4">Commencez gratuitement et découvrez la puissance de OneSmartClick</p>
+          <div class="d-flex gap-3 justify-content-center">
+            <button class="btn btn-light btn-lg px-4" (click)="navigateToLogin()">
+              Essayer gratuitement
+            </button>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

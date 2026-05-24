@@ -1,0 +1,205 @@
+<header class="professional-header" *ngIf="shouldShowNavbar()">
+  <div class="header-container">
+    <nav class="header-nav">
+      <a class="header-brand" href="#">
+        <div class="brand-logo">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#001f3f;stop-opacity:1" />
+                <stop offset="25%" style="stop-color:#003366;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#0052cc;stop-opacity:1" />
+                <stop offset="75%" style="stop-color:#3385ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#66a3ff;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#logoGradient)" />
+            <circle cx="24" cy="12" r="3" fill="white" opacity="0.95" />
+            <circle cx="36" cy="24" r="3" fill="white" opacity="0.95" />
+            <circle cx="24" cy="36" r="3" fill="white" opacity="0.95" />
+            <circle cx="12" cy="24" r="3" fill="white" opacity="0.95" />
+            <path d="M24 15 L24 12 M33 24 L36 24 M24 33 L24 36 M15 24 L12 24" stroke="white" stroke-width="2"
+              stroke-linecap="round" opacity="0.7" />
+            <circle cx="24" cy="24" r="6" fill="white" opacity="0.2" />
+            <path d="M18 18 L24 24 L18 30" stroke="white" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" fill="none" />
+            <circle cx="24" cy="24" r="2" fill="white" />
+          </svg>
+        </div>
+        <span class="brand-text">OneSmartClick</span>
+      </a>
+
+      <div class="header-menu">
+        <ul class="nav-links">
+          <li><a routerLink="/" class="nav-link">{{ 'home' | translate }}</a></li>
+
+          <li><a routerLink="/apropos" class="nav-link">{{ 'about' | translate }}</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <!-- Profile Avatar for logged in users - First priority -->
+          <div class="profile-avatar-nav" *ngIf="isLoggedIn"
+            [style.background-image]="'url(' + (userProfile?.profileImage || 'assets/default-avatar.png') + ')'"
+            [style.background-size]="'cover'" [style.background-position]="'center'"
+            [style.background-repeat]="'no-repeat'" (click)="goToSettings()">
+          </div>
+
+          <!-- Login/Signup buttons for guests - Second priority -->
+          <button class="btn-header btn-login" (click)="onLogin()" *ngIf="!isLoggedIn">
+            <span>{{ 'login' | translate }}</span>
+          </button>
+          <button class="btn-header btn-signup" (click)="onSignup()" *ngIf="!isLoggedIn">
+            <span>{{ 'signup' | translate }}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Particle Effects for Header -->
+      <div class="header-particles">
+        <ngx-particles [id]="'headerParticles'" [options]="headerParticlesOptions">
+        </ngx-particles>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="min-vh-100">
+  <router-outlet #outlet="outlet" />
+</main>
+
+<footer class="footer-pro"
+  style="background: linear-gradient(180deg, rgba(153, 194, 255, 0.95) 0%, rgba(102, 163, 255, 0.9) 20%, rgba(51, 133, 255, 0.85) 40%, rgba(0, 102, 255, 0.8) 60%, rgba(0, 82, 204, 0.75) 80%, rgba(0, 64, 128, 0.7) 100%); border-top: 3px solid transparent; border-image: linear-gradient(90deg, rgba(153, 194, 255, 0.9) 0%, rgba(102, 163, 255, 0.8) 25%, rgba(51, 133, 255, 0.7) 50%, rgba(0, 102, 255, 0.6) 75%, rgba(0, 82, 204, 0.5) 100%) 1; animation: footerWave 6s ease-in-out infinite, footerBackgroundShift 10s ease-in-out infinite;"
+  *ngIf="shouldShowFooter()">
+  <div class="container py-5">
+    <div class="row g-4">
+      <!-- Brand Section -->
+      <div [class]="isAccueilOrApropos() ? 'col-md-8 mb-4 mb-lg-0' : 'col-lg-4 col-md-6 mb-4 mb-lg-0'">
+        <div class="footer-brand mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="me-2">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+                style="width: 45px; height: 45px;">
+                <defs>
+                  <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#001f3f;stop-opacity:1" />
+                    <stop offset="25%" style="stop-color:#003366;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#0052cc;stop-opacity:1" />
+                    <stop offset="75%" style="stop-color:#3385ff;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#66a3ff;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+                <rect width="48" height="48" rx="12" fill="url(#footerLogoGradient)" />
+                <circle cx="24" cy="12" r="3" fill="white" opacity="0.95" />
+                <circle cx="36" cy="24" r="3" fill="white" opacity="0.95" />
+                <circle cx="24" cy="36" r="3" fill="white" opacity="0.95" />
+                <circle cx="12" cy="24" r="3" fill="white" opacity="0.95" />
+                <path d="M24 15 L24 12 M33 24 L36 24 M24 33 L24 36 M15 24 L12 24" stroke="white" stroke-width="2"
+                  stroke-linecap="round" opacity="0.7" />
+                <circle cx="24" cy="24" r="6" fill="white" opacity="0.2" />
+                <path d="M18 18 L24 24 L18 30" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" fill="none" />
+                <circle cx="24" cy="24" r="2" fill="white" />
+              </svg>
+            </div>
+            <h4 class="mb-0 fw-bold text-dark">OneSmartClick</h4>
+          </div>
+          <p class="text-light mb-4" style="line-height: 1.7;">
+            {{ 'platformDesc' | translate }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div [class]="isAccueilOrApropos() ? 'col-md-4 mb-4 mb-lg-0' : 'col-lg-2 col-md-6 mb-4 mb-lg-0'">
+        <h5 class="footer-title mb-4 text-dark">{{ 'quickLinks' | translate }}</h5>
+        <ul class="footer-links list-unstyled">
+          <li class="mb-2">
+            <a routerLink="/" class="footer-link text-dark">{{ 'home' | translate }}</a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="/apropos" class="footer-link text-dark">{{ 'about' | translate }}</a>
+          </li>
+
+          <li class="mb-2" *ngIf="!isAccueilOrApropos()">
+            <a routerLink="/blog" class="footer-link text-dark">{{ 'blog' | translate }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-lg-2 col-md-6 mb-4 mb-lg-0" *ngIf="!isAccueilOrApropos()">
+        <h5 class="footer-title mb-4 text-dark">{{ 'support' | translate }}</h5>
+        <ul class="footer-links list-unstyled">
+          <li class="mb-2">
+            <a routerLink="/support" class="footer-link text-dark">{{ 'helpCenter' | translate }}</a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="/documentation" class="footer-link text-dark">{{ 'documentation' | translate }}</a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="/contact" class="footer-link text-dark">{{ 'contact' | translate }}</a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="/faq" class="footer-link text-dark">{{ 'faq' | translate }}</a>
+          </li>
+          <li class="mb-2">
+            <a routerLink="/statut" class="footer-link text-dark">{{ 'status' | translate }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Legal & Newsletter -->
+      <div class="col-lg-4 col-md-6" *ngIf="!isAccueilOrApropos()">
+        <h5 class="footer-title mb-4 text-dark">{{ 'newsletter' | translate }}</h5>
+        <p class="text-dark mb-3" style="font-size: 0.9rem;">
+          {{ 'newsletterDesc' | translate }}
+        </p>
+        <form class="newsletter-form mb-4">
+          <div class="input-group">
+            <input type="email" class="form-control form-control-sm" [placeholder]="'yourEmail' | translate" aria-label="Email">
+            <button class="btn btn-primary btn-sm" type="submit"
+              style="background: linear-gradient(135deg, #001f3f 0%, #003366 25%, #0052cc 50%, #3385ff 75%, #66a3ff 100%); border: 1px solid rgba(102, 163, 255, 0.3);">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </form>
+        <div class="legal-links">
+          <a href="#" class="legal-link me-3 text-dark">{{ 'legalMentions' | translate }}</a>
+          <a href="#" class="legal-link me-3 text-dark">{{ 'privacyPolicy' | translate }}</a>
+          <a href="#" class="legal-link text-dark">{{ 'termsOfService' | translate }}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <hr class="footer-divider my-4" style="border-color: rgba(0, 31, 63, 0.2);">
+    <div class="row align-items-center">
+      <div [class]="isAccueilOrApropos() ? 'col-12 text-center' : 'col-md-6 mb-3 mb-md-0'">
+        <p class="text-dark mb-0" style="font-size: 0.875rem;">
+          &copy; 2026 OneSmartClick. {{ 'allRightsReserved' | translate }}
+        </p>
+      </div>
+      <div class="col-md-6 text-md-end" *ngIf="!isAccueilOrApropos()">
+        <div class="payment-methods">
+          <span class="text-dark me-2" style="font-size: 0.875rem;">{{ 'securePayments' | translate }}</span>
+          <i class="bi bi-credit-card me-2 text-dark"></i>
+          <i class="bi bi-paypal me-2 text-dark"></i>
+          <i class="bi bi-stripe text-dark"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Language Switcher -->
+<div class="floating-lang-switcher">
+  <div class="switcher-label">{{ 'language' | translate }}:</div>
+  <div class="switcher-options">
+    <button class="lang-btn" [class.active]="currentLang === 'en'" (click)="setLanguage('en')">{{ 'english' | translate }}</button>
+    <button class="lang-btn" [class.active]="currentLang === 'fr'" (click)="setLanguage('fr')">{{ 'french' | translate }}</button>
+  </div>
+</div>

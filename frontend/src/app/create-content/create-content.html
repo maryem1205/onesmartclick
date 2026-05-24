@@ -1,0 +1,141 @@
+<div class="create-wrapper position-relative">
+  <!-- Particle Background -->
+  <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+    class="particles-background"></ngx-particles>
+
+  <div class="create-container position-relative z-1">
+    <!-- Header -->
+    <header class="create-header">
+      <div class="header-left">
+        <button class="back-btn" (click)="goBack()">
+          <i class="bi bi-house-door"></i>
+        </button>
+        <h1 class="page-title">{{ 'createContentTitle' | translate }}</h1>
+      </div>
+    </header>
+
+    <main class="create-main">
+      <div class="row g-4">
+        <!-- Left Column: Form -->
+        <div class="col-md-7">
+          <section class="creation-section">
+            <h4 class="section-title mb-4">{{ 'whatToCreate' | translate }}</h4>
+
+            <div class="form-group mb-4">
+              <label class="form-label">{{ 'postSubject' | translate }}</label>
+              <input type="text" class="form-input" [(ngModel)]="selectedTopic"
+                [placeholder]="'postSubjectPlaceholder' | translate">
+            </div>
+
+            <div class="form-group mb-4">
+              <label class="form-label">{{ 'contentType' | translate }}</label>
+              <div class="platforms-grid">
+                <div *ngFor="let t of contentTypes" class="platform-option"
+                  [class.selected]="selectedContentType === t.id" (click)="selectedContentType = t.id">
+                  <i class="bi {{t.icon}}"></i>
+                  <span>{{ 'type_' + t.id | translate }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group mb-4">
+              <label class="form-label">{{ 'generateFor' | translate }}</label>
+              <div class="platforms-grid">
+                <div *ngFor="let p of platforms" class="platform-option" [class.selected]="selectedPlatform === p.id"
+                  (click)="selectedPlatform = p.id">
+                  <i class="bi {{p.icon}}"></i>
+                  <span>{{p.name}}</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="generate-btn w-100" (click)="generateAIContent()"
+              [disabled]="isGenerating || !selectedTopic.trim()">
+              <div *ngIf="isGenerating" class="spinner-border spinner-border-sm me-2" role="status"></div>
+              <i *ngIf="!isGenerating" class="bi bi-stars me-2"></i>
+              {{ isGenerating ? ('generating' | translate) : ('generateWithAi' | translate) }}
+            </button>
+          </section>
+        </div>
+
+        <!-- Right Column: Result -->
+        <div class="col-md-5">
+          <section class="result-section" *ngIf="generatedPost || isGenerating">
+            <h4 class="section-title mb-4">{{ 'aiResult' | translate }}</h4>
+
+            <div *ngIf="isGenerating" class="text-center py-5">
+              <div class="spinner-border text-primary mb-3" role="status"></div>
+              <p class="text-muted">{{ 'aiWriting' | translate }}</p>
+            </div>
+
+            <div *ngIf="generatedPost && !isGenerating" class="generated-result">
+              <div *ngIf="generatedPost.content" class="generated-content mb-3">
+                {{ generatedPost.content }}
+              </div>
+
+              <div *ngIf="generatedPost.hashtags?.length" class="hashtags-container mb-3">
+                <span class="badge rounded-pill bg-light text-primary border border-primary me-2 mb-2"
+                  *ngFor="let tag of generatedPost.hashtags">
+                  {{ tag }}
+                </span>
+              </div>
+
+              <div *ngIf="generatedPost.imageUrl" class="generated-image-container position-relative mb-3 text-center">
+                <img [src]="generatedPost.imageUrl" [alt]="'generatedImageAlt' | translate"
+                  class="img-fluid rounded shadow-sm" 
+                  (load)="onImageLoad()" 
+                  (error)="onImageError()">
+                <div class="image-overlay position-absolute bottom-0 start-50 translate-middle-x mb-3">
+                  <button class="btn btn-sm btn-light shadow-sm fw-medium d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill" (click)="downloadImage(generatedPost.imageUrl)">
+                    <i class="bi bi-download"></i> Télécharger
+                  </button>
+                </div>
+              </div>
+
+              <div *ngIf="generatedPost.videoUrl" class="generated-video-container position-relative mb-3 text-center">
+                <video controls 
+                       muted 
+                       loop 
+                       class="w-100 rounded shadow-sm"
+                       (loadeddata)="onVideoLoad()"
+                       (error)="onVideoError()">
+                  <source [src]="generatedPost.videoUrl">
+                  {{ 'browserNoVideo' | translate }}
+                </video>
+                <div class="video-overlay position-absolute bottom-0 start-50 translate-middle-x mb-5">
+                  <button class="btn btn-sm btn-light shadow-sm fw-medium d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill" (click)="downloadVideo(generatedPost.videoUrl)">
+                    <i class="bi bi-download"></i> Télécharger
+                  </button>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column gap-2 mt-3">
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-primary flex-grow-1" (click)="copyContent()">
+                    <i class="bi bi-clipboard me-2"></i> {{ 'copyContentLabel' | translate }}
+                  </button>
+                  <button class="btn btn-outline-secondary flex-grow-1" (click)="savePost()" [disabled]="isSaving">
+                    <div *ngIf="isSaving" class="spinner-border spinner-border-sm me-2" role="status"></div>
+                    <i *ngIf="!isSaving" class="bi bi-cloud-arrow-up me-2"></i> Enregistrer
+                  </button>
+                </div>
+                <button class="btn btn-success w-100 py-3 rounded-pill shadow-sm mt-2" (click)="publishPost()" [disabled]="isPublishing">
+                  <div *ngIf="isPublishing" class="spinner-border spinner-border-sm me-2" role="status"></div>
+                  <i *ngIf="!isPublishing" class="bi bi-send-check-fill me-2"></i> 
+                  <strong>{{ isPublishing ? 'Publication en cours...' : 'Publier Maintenant en 1 Clic' }}</strong>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="result-section placeholder-state" *ngIf="!generatedPost && !isGenerating">
+            <div class="text-center py-5 text-muted">
+              <i class="bi bi-robot fs-1 mb-3 text-secondary"></i>
+              <p>{{ 'fillFormDesc' | translate }}</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

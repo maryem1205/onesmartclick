@@ -1,0 +1,344 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-hdd-network display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Gestion multi-plateformes</h1>
+          <p class="feature-subtitle mb-4">
+            Gérez tous vos réseaux sociaux depuis une interface unique et centralisée
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Plateformes</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">1</div>
+              <div class="stat-label">Interface</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Synchro</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Centralisez votre présence digitale</h2>
+          <p class="section-description">
+            Connectez tous vos comptes sociaux et gérez-les depuis un tableau de bord unique. 
+            Plus besoin de jongler entre plusieurs applications, tout est au même endroit.
+          </p>
+        </section>
+
+        <!-- Supported Platforms -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Plateformes supportées</h3>
+          <div class="platforms-grid">
+            <div class="platform-card">
+              <i class="bi bi-facebook text-primary"></i>
+              <h5>Facebook</h5>
+              <p>Pages, groupes, publicités</p>
+            </div>
+            
+            <div class="platform-card">
+              <i class="bi bi-instagram text-danger"></i>
+              <h5>Instagram</h5>
+              <p>Posts, stories, reels</p>
+            </div>
+            
+            <div class="platform-card">
+              <i class="bi bi-twitter text-info"></i>
+              <h5>Twitter/X</h5>
+              <p>Tweets, threads, spaces</p>
+            </div>
+            
+            <div class="platform-card">
+              <i class="bi bi-linkedin text-primary"></i>
+              <h5>LinkedIn</h5>
+              <p>Posts, articles, entreprise</p>
+            </div>
+            
+            <div class="platform-card">
+              <i class="bi bi-youtube text-danger"></i>
+              <h5>YouTube</h5>
+              <p>Vidéos, shorts, community</p>
+            </div>
+            
+            <div class="platform-card">
+              <i class="bi bi-pinterest text-danger"></i>
+              <h5>Pinterest</h5>
+              <p>Pins, tableaux, idées</p>
+            </div>
+            
+            <div class="platform-card">
+              <i class="bi bi-tiktok text-dark"></i>
+              <h5>TikTok</h5>
+              <p>Vidéos, trends, duos</p>
+            </div>
+            
+            <div class="platform-card">
+              <i class="bi bi-envelope text-success"></i>
+              <h5>Newsletter</h5>
+              <p>Campagnes email, automatisation</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités principales</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-grid-3x3-gap text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Tableau de bord unifié</h4>
+                <p>Vision globale de toutes vos plateformes en temps réel</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-arrow-repeat text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Publication croisée</h4>
+                <p>Publiez simultanément sur plusieurs plateformes</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-sliders text-info"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Adaptation automatique</h4>
+                <p>Optimisation du contenu pour chaque plateforme spécifique</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-bell text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Notifications centralisées</h4>
+                <p>Alertes unifiées pour interactions et messages</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Unified Dashboard Preview -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Tableau de bord unifié</h3>
+          <div class="dashboard-mockup">
+            <div class="dashboard-header">
+              <h4>Vue d'ensemble</h4>
+              <div class="platform-tabs">
+                <span class="platform-tab active">Tout</span>
+                <span class="platform-tab">Facebook</span>
+                <span class="platform-tab">Instagram</span>
+                <span class="platform-tab">Twitter</span>
+              </div>
+            </div>
+            
+            <div class="dashboard-stats">
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="bi bi-people text-primary"></i>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-number">45.2K</span>
+                  <span class="stat-label">Total abonnés</span>
+                </div>
+              </div>
+              
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="bi bi-heart text-danger"></i>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-number">12.8K</span>
+                  <span class="stat-label">Engagement</span>
+                </div>
+              </div>
+              
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="bi bi-graph-up text-success"></i>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-number">+24%</span>
+                  <span class="stat-label">Croissance</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="recent-activity">
+              <h5>Activité récente</h5>
+              <div class="activity-item">
+                <i class="bi bi-instagram text-danger"></i>
+                <span>Nouveau post Instagram - 234 likes</span>
+                <small>Il y a 2h</small>
+              </div>
+              <div class="activity-item">
+                <i class="bi bi-facebook text-primary"></i>
+                <span>Commentaire Facebook - 45 réponses</span>
+                <small>Il y a 4h</small>
+              </div>
+              <div class="activity-item">
+                <i class="bi bi-twitter text-info"></i>
+                <span>Thread Twitter - 1.2K vues</span>
+                <small>Il y a 6h</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cross-Platform Publishing -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Publication multi-plateformes</h3>
+          <div class="publishing-workflow">
+            <div class="workflow-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h5>Création de contenu</h5>
+                <p>Rédigez votre message une seule fois</p>
+              </div>
+            </div>
+            
+            <div class="workflow-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h5>Sélection des plateformes</h5>
+                <p>Choisissez où publier (Facebook, Instagram, Twitter...)</p>
+              </div>
+            </div>
+            
+            <div class="workflow-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h5>Adaptation automatique</h5>
+                <p>L'IA optimise le format pour chaque plateforme</p>
+              </div>
+            </div>
+            
+            <div class="workflow-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h5>Publication simultanée</h5>
+                <p>Diffusion instantanée sur toutes les plateformes</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages de la centralisation</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-clock text-warning"></i>
+              <div>
+                <h5>-75% de temps gagné</h5>
+                <p>Plus besoin de basculer entre plusieurs applications</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-shield-check text-success"></i>
+              <div>
+                <h5>Sécurité renforcée</h5>
+                <p>Gestion centralisée des accès et permissions</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-graph-up text-primary"></i>
+              <div>
+                <h5>+40% d'efficacité</h5>
+                <p>Stratégie cohérente sur toutes les plateformes</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Integration Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Intégrations avancées</h3>
+          <div class="integrations-grid">
+            <div class="integration-card">
+              <i class="bi bi-plug text-info"></i>
+              <h5>API natives</h5>
+              <p>Connexion directe avec toutes les plateformes</p>
+            </div>
+            
+            <div class="integration-card">
+              <i class="bi bi-cloud-arrow-up text-success"></i>
+              <h5>Synchronisation cloud</h5>
+              <p>Sauvegarde automatique de vos données</p>
+            </div>
+            
+            <div class="integration-card">
+              <i class="bi bi-phone text-primary"></i>
+              <h5>Application mobile</h5>
+              <p>Gérez vos plateformes depuis votre smartphone</p>
+            </div>
+            
+            <div class="integration-card">
+              <i class="bi bi-gear text-warning"></i>
+              <h5>Automatisation</h5>
+              <p>Workflows personnalisés et règles automatiques</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient-warning rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à centraliser votre gestion ?</h3>
+            <p class="mb-4">Gérez toutes vos plateformes sociales depuis un seul endroit</p>
+            <button class="btn btn-dark btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-hdd-network me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

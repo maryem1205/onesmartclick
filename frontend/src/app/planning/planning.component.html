@@ -1,0 +1,175 @@
+<div class="planning-wrapper position-relative">
+  <!-- Particle Background -->
+  <ngx-particles [id]="id" [options]="particlesOptions" [particlesInit]="particlesInit"
+    class="particles-background"></ngx-particles>
+
+  <div class="planning-container position-relative z-1">
+    <!-- Header -->
+    <header class="planning-header">
+      <div class="header-left">
+        <button class="back-btn" (click)="goBack()">
+          <i class="bi bi-house-door"></i>
+        </button>
+        <h1 class="page-title">Calendrier</h1>
+      </div>
+    </header>
+
+    <main class="planning-main">
+      <div class="container px-4">
+        <!-- Calendar Section -->
+        <section class="calendar-section">
+          <!-- Section Header -->
+          <div class="section-header">
+            <h2 class="section-title">Planification</h2>
+            <button class="add-post-btn" (click)="openPostModal()">
+              <i class="bi bi-plus-circle"></i>
+              Nouveau Post
+            </button>
+          </div>
+
+          <!-- Month Navigation -->
+          <div class="calendar-nav">
+            <button class="nav-btn" (click)="previousMonth()">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <h2 class="month-title">
+              {{ currentMonth.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) }}
+            </h2>
+            <button class="nav-btn" (click)="nextMonth()">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Calendar Grid -->
+          <div class="calendar-grid">
+            <!-- Week Days Header -->
+            <div class="weekdays">
+              <div class="weekday">Lun</div>
+              <div class="weekday">Mar</div>
+              <div class="weekday">Mer</div>
+              <div class="weekday">Jeu</div>
+              <div class="weekday">Ven</div>
+              <div class="weekday">Sam</div>
+              <div class="weekday">Dim</div>
+            </div>
+
+            <!-- Days Grid -->
+            <div class="days-grid">
+              <div *ngFor="let day of getDaysInMonth()" class="day-cell" [class.today]="isToday(day)"
+                [class.current-month]="isCurrentMonth(day)"
+                [class.selected]="selectedDate && day.toDateString() === selectedDate.toDateString()"
+                (click)="selectDate(day)">
+                <div class="day-number">{{ day.getDate() }}</div>
+                <div class="day-posts">
+                  <div *ngFor="let post of getPostsForDate(day); let i = index" class="post-indicator"
+                    [style.background-color]="getPlatformInfo(post.platform)?.color" [title]="post.topic">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Posts List Section -->
+        <section class="posts-section" *ngIf="selectedDate">
+          <div class="section-header">
+            <h3>Posts pour {{ selectedDate.toLocaleDateString('fr-FR') }}</h3>
+            <button class="add-btn" (click)="openPostModal()">
+              <i class="bi bi-plus"></i>
+            </button>
+          </div>
+
+          <div class="posts-list">
+            <div *ngFor="let post of getPostsForDate(selectedDate)" class="post-card"
+              [class.posted]="post.status === 'published' || post.status === 'posted'">
+              <div class="post-header">
+                <div class="post-platform" [style.color]="getPlatformInfo(post.platform)?.color">
+                  <i class="bi" [ngClass]="getPlatformInfo(post.platform)?.icon"></i>
+                  <span>{{ getPlatformInfo(post.platform)?.name }}</span>
+                </div>
+                <div class="post-time">{{ post.time }}</div>
+                <div class="post-status" [class.posted]="post.status === 'published' || post.status === 'posted'">
+                  {{ (post.status === 'published' || post.status === 'posted') ? 'Publié' : 'Programmé' }}
+                </div>
+              </div>
+              <div class="post-content">
+                <h4>{{ post.topic }}</h4>
+                <p>{{ post.content }}</p>
+              </div>
+              <div class="post-actions">
+                <button class="action-btn edit" (click)="openPostModal(post)">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="action-btn check" (click)="markAsPosted(post.id)" *ngIf="post.status === 'scheduled'">
+                  <i class="bi bi-check-lg"></i>
+                </button>
+                <button class="action-btn delete" (click)="deletePost(post.id)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div *ngIf="getPostsForDate(selectedDate).length === 0" class="no-posts">
+              <i class="bi bi-calendar-x"></i>
+              <p>Aucun post programmé pour cette date</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Post Modal -->
+  <div class="modal-overlay" *ngIf="showPostModal" (click)="closePostModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingPost ? 'Modifier le Post' : 'Nouveau Post' }}</h3>
+        <button class="close-btn" (click)="closePostModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-input" [(ngModel)]="newPost.date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Heure</label>
+            <input type="time" class="form-input" [(ngModel)]="newPost.time">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Plateforme</label>
+          <div class="platforms-grid">
+            <div *ngFor="let platform of platforms" class="platform-option"
+              [class.selected]="newPost.platform === platform.id" (click)="newPost.platform = platform.id">
+              <i class="bi" [ngClass]="platform.icon"></i>
+              <span>{{ platform.name }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Sujet du post</label>
+          <input type="text" class="form-input" [(ngModel)]="newPost.topic" placeholder="Ex: Lancement nouveau produit">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contenu</label>
+          <textarea class="form-textarea" [(ngModel)]="newPost.content"
+            placeholder="Décrivez le contenu de votre post..." rows="4"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button class="cancel-btn" (click)="closePostModal()">Annuler</button>
+          <button class="save-btn" (click)="savePost()" [disabled]="!newPost.date || !newPost.time || !newPost.topic">
+            {{ editingPost ? 'Mettre à jour' : 'Programmer' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

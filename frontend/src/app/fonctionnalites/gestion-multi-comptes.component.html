@@ -1,0 +1,484 @@
+<div class="feature-detail-page">
+  <div class="row g-0 min-vh-100">
+    <!-- Left Column - Hero Section -->
+    <div class="col-lg-6 feature-hero-section">
+      <div class="feature-hero-content">
+        <button class="btn-back-home" (click)="goBack()" aria-label="Retour aux fonctionnalités">
+          <i class="bi bi-house-door"></i>
+        </button>
+        
+        <div class="hero-content">
+          <div class="feature-icon-hero mb-4">
+            <i class="bi bi-people-fill display-1"></i>
+          </div>
+          
+          <h1 class="feature-title mb-3">Gestion multi-comptes</h1>
+          <p class="feature-subtitle mb-4">
+            Gérez plusieurs comptes d'entreprise et profils professionnels depuis une seule interface
+          </p>
+          
+          <div class="feature-stats mb-4">
+            <div class="stat-item">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">Comptes</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">1</div>
+              <div class="stat-label">Interface</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Sécurisé</div>
+            </div>
+          </div>
+          
+          <div class="hero-actions">
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-lightning-charge me-2"></i>Essayer maintenant
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4" (click)="goHome()">
+              <i class="bi bi-house-door me-2"></i>Accueil
+            </button>
+          </div>
+        </div>
+        
+        <!-- Particles Background -->
+        <ngx-particles 
+          [id]="'featureParticles'" 
+          [options]="particlesOptions"
+          [particlesInit]="particlesInit">
+        </ngx-particles>
+      </div>
+    </div>
+
+    <!-- Right Column - Detailed Content -->
+    <div class="col-lg-6 feature-content-section">
+      <div class="feature-content-container">
+        <!-- Introduction -->
+        <section class="content-section mb-5">
+          <h2 class="section-title mb-3">Centralisez votre gestion digitale</h2>
+          <p class="section-description">
+            Notre système de gestion multi-comptes vous permet de gérer plusieurs profils sociaux 
+            et comptes d'entreprise depuis une seule interface, avec des permissions granulaires 
+            et une sécurité renforcée.
+          </p>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Fonctionnalités multi-comptes</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-person-plus text-primary"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Ajout de comptes illimité</h4>
+                <p>Connectez autant de comptes que nécessaire sur chaque plateforme</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-shield-check text-success"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Sécurité renforcée</h4>
+                <p>Authentification à deux facteurs et gestion des permissions</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-arrow-repeat text-info"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Switching instantané</h4>
+                <p>Passez d'un compte à l'autre en un seul clic</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-item-icon">
+                <i class="bi bi-eye text-warning"></i>
+              </div>
+              <div class="feature-item-content">
+                <h4>Vue d'ensemble</h4>
+                <p>Tableau de bord unifié pour tous vos comptes</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account Management -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Gestion des comptes</h3>
+          <div class="account-management">
+            <!-- Facebook Account -->
+            <div class="account-card clickable" [class.show]="selectedAccount === 'facebook'" (click)="navigateToPlatform('facebook')" *ngIf="selectedAccount === 'facebook'">
+              <div class="account-header">
+                <div class="account-avatar">
+                  <i class="bi bi-facebook"></i>
+                </div>
+                <div class="account-info">
+                  <h5>OneSmartClick Business</h5>
+                  <p>Page principale • 15K abonnés</p>
+                </div>
+                <div class="account-status">
+                  <span class="status-badge active">Actif</span>
+                </div>
+              </div>
+              <div class="account-stats">
+                <div class="stat">
+                  <span class="stat-number">15.2K</span>
+                  <span class="stat-label">Abonnés</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">892</span>
+                  <span class="stat-label">Posts</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">+12%</span>
+                  <span class="stat-label">Croissance</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Instagram Account -->
+            <div class="account-card clickable" [class.show]="selectedAccount === 'instagram'" (click)="navigateToPlatform('instagram')" *ngIf="selectedAccount === 'instagram'">
+              <div class="account-header">
+                <div class="account-avatar">
+                  <i class="bi bi-instagram"></i>
+                </div>
+                <div class="account-info">
+                  <h5>@onesmartclick_official</h5>
+                  <p>Profil personnel • 45K abonnés</p>
+                </div>
+                <div class="account-status">
+                  <span class="status-badge active">Actif</span>
+                </div>
+              </div>
+              <div class="account-stats">
+                <div class="stat">
+                  <span class="stat-number">45.8K</span>
+                  <span class="stat-label">Abonnés</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">1.2K</span>
+                  <span class="stat-label">Posts</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">+23%</span>
+                  <span class="stat-label">Croissance</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Twitter Account -->
+            <div class="account-card clickable" [class.show]="selectedAccount === 'twitter'" (click)="navigateToPlatform('twitter')" *ngIf="selectedAccount === 'twitter'">
+              <div class="account-header">
+                <div class="account-avatar">
+                  <i class="bi bi-twitter"></i>
+                </div>
+                <div class="account-info">
+                  <h5>@onesmartclick</h5>
+                  <p>Compte entreprise • 8K abonnés</p>
+                </div>
+                <div class="account-status">
+                  <span class="status-badge active">Actif</span>
+                </div>
+              </div>
+              <div class="account-stats">
+                <div class="stat">
+                  <span class="stat-number">8.4K</span>
+                  <span class="stat-label">Abonnés</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">567</span>
+                  <span class="stat-label">Tweets</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">+8%</span>
+                  <span class="stat-label">Croissance</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- YouTube Account -->
+            <div class="account-card clickable" [class.show]="selectedAccount === 'youtube'" (click)="navigateToPlatform('youtube')" *ngIf="selectedAccount === 'youtube'">
+              <div class="account-header">
+                <div class="account-avatar">
+                  <i class="bi bi-youtube"></i>
+                </div>
+                <div class="account-info">
+                  <h5>OneSmartClick Pro</h5>
+                  <p>Chaîne principale • 25K abonnés</p>
+                </div>
+                <div class="account-status">
+                  <span class="status-badge active">Actif</span>
+                </div>
+              </div>
+              <div class="account-stats">
+                <div class="stat">
+                  <span class="stat-number">25.3K</span>
+                  <span class="stat-label">Abonnés</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">142</span>
+                  <span class="stat-label">Vidéos</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">+18%</span>
+                  <span class="stat-label">Croissance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Permission Management -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Gestion des permissions</h3>
+          <div class="permission-system">
+            <div class="permission-level">
+              <h5><i class="bi bi-crown text-warning"></i> Administrateur</h5>
+              <div class="permission-details">
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Gestion complète de tous les comptes</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Ajout/suppression de comptes</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Gestion des utilisateurs</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Configuration des permissions</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="permission-level">
+              <h5><i class="bi bi-person-check text-primary"></i> Manager</h5>
+              <div class="permission-details">
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Gestion des comptes assignés</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Publication sur tous les comptes</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Analytics et rapports</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-x-circle text-danger"></i>
+                  <span>Suppression de comptes</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="permission-level">
+              <h5><i class="bi bi-pencil-square text-info"></i> Éditeur</h5>
+              <div class="permission-details">
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Création de contenu</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Publication programmée</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-x-circle text-danger"></i>
+                  <span>Modification des paramètres</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-x-circle text-danger"></i>
+                  <span>Accès aux analytics</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="permission-level">
+              <h5><i class="bi bi-eye text-secondary"></i> Observateur</h5>
+              <div class="permission-details">
+                <div class="permission-item">
+                  <i class="bi bi-check-circle text-success"></i>
+                  <span>Consultation uniquement</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-x-circle text-danger"></i>
+                  <span>Publication</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-x-circle text-danger"></i>
+                  <span>Modification</span>
+                </div>
+                <div class="permission-item">
+                  <i class="bi bi-x-circle text-danger"></i>
+                  <span>Analytics détaillés</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Switching Interface -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Interface de switching</h3>
+          <div class="switching-interface">
+            <div class="account-selector">
+              <h5>Sélection rapide du compte</h5>
+              <div class="account-list">
+                <div class="account-option" [class.selected]="selectedAccount === 'facebook'" (click)="selectAccount('facebook', $event)">
+                  <i class="bi bi-facebook"></i>
+                  <span>OneSmartClick Business</span>
+                  <i class="bi bi-check" *ngIf="selectedAccount === 'facebook'"></i>
+                </div>
+                <div class="account-option" [class.selected]="selectedAccount === 'instagram'" (click)="selectAccount('instagram', $event)">
+                  <i class="bi bi-instagram"></i>
+                  <span>@onesmartclick_official</span>
+                  <i class="bi bi-check" *ngIf="selectedAccount === 'instagram'"></i>
+                </div>
+                <div class="account-option" [class.selected]="selectedAccount === 'twitter'" (click)="selectAccount('twitter', $event)">
+                  <i class="bi bi-twitter"></i>
+                  <span>@onesmartclick</span>
+                  <i class="bi bi-check" *ngIf="selectedAccount === 'twitter'"></i>
+                </div>
+                <div class="account-option" [class.selected]="selectedAccount === 'youtube'" (click)="selectAccount('youtube', $event)">
+                  <i class="bi bi-youtube"></i>
+                  <span>OneSmartClick Pro</span>
+                  <i class="bi bi-check" *ngIf="selectedAccount === 'youtube'"></i>
+                </div>
+              </div>
+            </div>
+            
+            <div class="switching-actions">
+              <div class="action-item">
+                <i class="bi bi-plus-circle"></i>
+                <h6>Ajouter un compte</h6>
+                <p>Connectez un nouveau profil social</p>
+              </div>
+              <div class="action-item">
+                <i class="bi bi-gear"></i>
+                <h6>Paramètres</h6>
+                <p>Configurez les préférences</p>
+              </div>
+              <div class="action-item">
+                <i class="bi bi-bar-chart"></i>
+                <h6>Comparaison</h6>
+                <p>Comparez les performances</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Security Features -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Sécurité multi-comptes</h3>
+          <div class="security-features">
+            <div class="security-feature">
+              <div class="security-icon">
+                <i class="bi bi-fingerprint"></i>
+              </div>
+              <div class="security-content">
+                <h5>Authentification 2FA</h5>
+                <p>Protection renforcée avec double authentification</p>
+                <div class="security-status">
+                  <span class="status-indicator active">Activé</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="security-feature">
+              <div class="security-icon">
+                <i class="bi bi-key"></i>
+              </div>
+              <div class="security-content">
+                <h5>Tokens d'API sécurisés</h5>
+                <p>Connexion sécurisée via tokens OAuth 2.0</p>
+                <div class="security-status">
+                  <span class="status-indicator active">Sécurisé</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="security-feature">
+              <div class="security-icon">
+                <i class="bi bi-clock-history"></i>
+              </div>
+              <div class="security-content">
+                <h5>Journal d'activité</h5>
+                <p>Traçabilité complète de toutes les actions</p>
+                <div class="security-status">
+                  <span class="status-indicator active">Actif</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="security-feature">
+              <div class="security-icon">
+                <i class="bi bi-shield-exclamation"></i>
+              </div>
+              <div class="security-content">
+                <h5>Alertes de sécurité</h5>
+                <p>Notifications d'activités suspectes</p>
+                <div class="security-status">
+                  <span class="status-indicator active">Surveillé</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section mb-5">
+          <h3 class="subsection-title mb-4">Avantages de la gestion multi-comptes</h3>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <i class="bi bi-lightning-charge text-primary"></i>
+              <div>
+                <h5>Efficacité maximale</h5>
+                <p>Gérez tout depuis une seule interface</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-people text-success"></i>
+              <div>
+                <h5>Collaboration d'équipe</h5>
+                <p>Travaillez ensemble sur les mêmes comptes</p>
+              </div>
+            </div>
+            
+            <div class="benefit-item">
+              <i class="bi bi-graph-up text-info"></i>
+              <div>
+                <h5>Croissance optimisée</h5>
+                <p>Stratégie cohérente sur tous les profils</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="content-section">
+          <div class="cta-box bg-gradient-primary rounded p-4 text-center">
+            <h3 class="mb-3">Prêt à gérer plusieurs comptes d'entreprise ?</h3>
+            <p class="mb-4">Centralisez votre gestion digitale professionnelle et optimisez votre efficacité</p>
+            <button class="btn btn-light btn-lg px-4" (click)="tryNow()">
+              <i class="bi bi-building me-2"></i>Commencer gratuitement
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
